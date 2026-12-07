@@ -7,15 +7,18 @@
 	<style>
 		:root {
 			color-scheme: dark;
-			--bg: #08111f;
-			--panel: rgba(12, 22, 40, 0.9);
-			--panel-2: rgba(19, 33, 58, 0.95);
-			--text: #edf4ff;
-			--muted: #9fb3cc;
-			--accent: #69d2ff;
-			--accent-2: #87f2b0;
-			--border: rgba(146, 181, 219, 0.22);
-			--error: #ff8f8f;
+			--bg: #061419;
+			--panel: rgba(9, 27, 34, 0.9);
+			--panel-2: rgba(14, 38, 48, 0.95);
+			--text: #eefbfc;
+			--muted: #9dbdc4;
+			--accent: #2ed3e6;
+			--accent-2: #ff9142;
+			--accent-3: #ff4f5e;
+			--border: rgba(140, 200, 210, 0.22);
+			--grid: rgba(140, 200, 210, 0.12);
+			--error: #ff4f5e;
+			--warning: #ffb070;
 			--shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
 		}
 
@@ -27,13 +30,13 @@
 			font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
 			color: var(--text);
 			background:
-				radial-gradient(circle at top left, rgba(105, 210, 255, 0.18), transparent 28%),
-				radial-gradient(circle at right 20% bottom 10%, rgba(135, 242, 176, 0.12), transparent 24%),
-				linear-gradient(145deg, #07101d 0%, #0b1627 45%, #08111f 100%);
+				radial-gradient(circle at top left, rgba(46, 211, 230, 0.18), transparent 28%),
+				radial-gradient(circle at right 20% bottom 10%, rgba(255, 145, 66, 0.12), transparent 24%),
+				linear-gradient(145deg, #051216 0%, #0a1d24 45%, #061419 100%);
 		}
 
 		.shell {
-			width: min(1100px, calc(100vw - 32px));
+			width: min(1500px, calc(100vw - 32px));
 			margin: 0 auto;
 			padding: 36px 0 48px;
 		}
@@ -83,11 +86,16 @@
 			color: var(--muted);
 		}
 
-		.grid {
+		.layout {
 			display: grid;
-			grid-template-columns: repeat(3, minmax(0, 1fr));
-			gap: 16px;
+			gap: 18px;
 			margin-top: 22px;
+		}
+
+		.main-column {
+			display: grid;
+			gap: 18px;
+			min-width: 0;
 		}
 
 		.card {
@@ -99,12 +107,61 @@
 			backdrop-filter: blur(10px);
 		}
 
-		.card label {
+		.field {
+			padding: 14px 0;
+			border-top: 1px solid var(--border);
+		}
+
+		.field:first-of-type {
+			border-top: 0;
+		}
+
+		.field:last-of-type {
+			padding-bottom: 0;
+		}
+
+		.field label {
 			display: block;
-			margin-bottom: 10px;
+			margin-bottom: 8px;
 			font-size: 0.92rem;
 			font-weight: 700;
 			letter-spacing: 0.02em;
+		}
+
+		.field-head {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			gap: 10px;
+			margin-bottom: 8px;
+		}
+
+		.field-head label {
+			margin-bottom: 0;
+		}
+
+		select {
+			max-width: 55%;
+			padding: 4px 8px;
+			border: 1px solid rgba(140, 200, 210, 0.28);
+			border-radius: 8px;
+			background: rgba(4, 13, 17, 0.8);
+			color: var(--text);
+			font: inherit;
+			font-size: 0.85rem;
+			outline: none;
+		}
+
+		select:focus {
+			border-color: var(--accent);
+		}
+
+		.stat .range {
+			display: block;
+			margin-top: 4px;
+			color: var(--accent-2);
+			font-size: 0.9rem;
+			font-weight: 600;
 		}
 
 		.field-row {
@@ -116,10 +173,10 @@
 		input[type="number"] {
 			flex: 1;
 			min-width: 0;
-			padding: 14px 14px;
-			border: 1px solid rgba(146, 181, 219, 0.28);
-			border-radius: 14px;
-			background: rgba(5, 11, 20, 0.8);
+			padding: 10px 12px;
+			border: 1px solid rgba(140, 200, 210, 0.28);
+			border-radius: 10px;
+			background: rgba(4, 13, 17, 0.8);
 			color: var(--text);
 			font-size: 1.05rem;
 			outline: none;
@@ -127,26 +184,29 @@
 
 		input[type="number"]:focus {
 			border-color: var(--accent);
-			box-shadow: 0 0 0 4px rgba(105, 210, 255, 0.12);
+			box-shadow: 0 0 0 4px rgba(46, 211, 230, 0.14);
+		}
+
+		input[type="number"]::placeholder {
+			color: var(--muted);
+			opacity: 0.7;
 		}
 
 		.suffix {
-			min-width: 92px;
+			min-width: 64px;
 			text-align: right;
 			color: var(--muted);
 			font-size: 0.9rem;
 		}
 
 		.hint {
-			margin-top: 10px;
+			margin-top: 6px;
 			color: var(--muted);
-			font-size: 0.88rem;
-			line-height: 1.45;
-			min-height: 2.5em;
+			font-size: 0.82rem;
+			line-height: 1.4;
 		}
 
 		.output {
-			margin-top: 18px;
 			padding: 18px;
 			border: 1px solid var(--border);
 			border-radius: 20px;
@@ -163,8 +223,8 @@
 		.stat {
 			padding: 14px;
 			border-radius: 16px;
-			background: rgba(8, 17, 31, 0.72);
-			border: 1px solid rgba(146, 181, 219, 0.16);
+			background: rgba(6, 20, 25, 0.72);
+			border: 1px solid rgba(140, 200, 210, 0.16);
 		}
 
 		.stat .name {
@@ -174,6 +234,14 @@
 			text-transform: uppercase;
 			letter-spacing: 0.08em;
 			margin-bottom: 8px;
+		}
+
+		.stat .unit {
+			margin-left: 2px;
+			color: var(--muted);
+			font-size: 0.95rem;
+			font-weight: 600;
+			letter-spacing: 0;
 		}
 
 		.stat .value {
@@ -194,14 +262,68 @@
 			color: var(--error);
 		}
 
+		.warning {
+			color: var(--warning);
+		}
+
 		.footer-note {
 			margin-top: 14px;
 			color: var(--muted);
 			font-size: 0.85rem;
 		}
 
+		.plot-header {
+			display: flex;
+			flex-wrap: wrap;
+			justify-content: space-between;
+			align-items: baseline;
+			gap: 10px 20px;
+		}
+
+		.legend {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 6px 18px;
+			color: var(--muted);
+			font-size: 0.85rem;
+		}
+
+		.legend span {
+			display: inline-flex;
+			align-items: center;
+			gap: 6px;
+		}
+
+		.legend svg { overflow: visible; }
+
+		#plot {
+			display: block;
+			width: 100%;
+			height: auto;
+			margin-top: 12px;
+		}
+
+		#plot text {
+			font-family: inherit;
+			font-size: 12px;
+			fill: var(--muted);
+		}
+
+		#plot .selection-label {
+			fill: var(--text);
+			font-size: 13px;
+			font-weight: 700;
+		}
+
+		@media (min-width: 1100px) {
+			.layout {
+				grid-template-columns: minmax(320px, 400px) minmax(0, 1fr);
+				align-items: start;
+			}
+		}
+
 		@media (max-width: 860px) {
-			.grid, .output-grid { grid-template-columns: 1fr; }
+			.output-grid { grid-template-columns: 1fr; }
 		}
 	</style>
 </head>
@@ -211,16 +333,20 @@
 			<div class="eyebrow">T Centre calculator</div>
 			<h1>Arnulf's unofficial T-centre density calculator</h1>
 			<p class="intro">
-				Enter any one value to compute the other two. based on results of:
+				Enter any one value to compute the others. based on results of:
 				https://doi.org/10.1002/adom.71387 .
 				emitter density is derived from PL amplitude using linear conversion.
 			</p>
 			<div id="status" class="status">Loading table data...</div>
 		</section>
 
-		<section class="grid" aria-label="inputs">
-			<div class="card">
-				<label for="temperatureInput">Annealing temperature</label>
+		<div class="layout">
+		<section class="card" aria-label="inputs">
+			<div class="field">
+				<div class="field-head">
+					<label for="temperatureInput">Annealing temperature</label>
+					<select id="toolSelect" aria-label="RTP tool"></select>
+				</div>
 				<div class="field-row">
 					<input id="temperatureInput" type="number" inputmode="decimal" step="0.1" placeholder="e.g. 512.5" />
 					<div class="suffix">°C</div>
@@ -228,8 +354,11 @@
 				<div class="hint" id="temperatureHint">Enter a temperature to derive PL amplitude and emitter density.</div>
 			</div>
 
-			<div class="card">
-				<label for="amplitudeInput">PL signal amplitude</label>
+			<div class="field">
+				<div class="field-head">
+					<label for="amplitudeInput">PL signal amplitude</label>
+					<select id="setupSelect" aria-label="PL setup"></select>
+				</div>
 				<div class="field-row">
 					<input id="amplitudeInput" type="number" inputmode="decimal" step="0.1" placeholder="e.g. 6000" />
 					<div class="suffix">counts/s</div>
@@ -237,16 +366,35 @@
 				<div class="hint" id="amplitudeHint">Enter a PL amplitude to derive temperature and emitter density.</div>
 			</div>
 
-			<div class="card">
-				<label for="densityInput">Emitter density</label>
+			<div class="field">
+				<label for="densityInput">Emitter density (areal)</label>
 				<div class="field-row">
 					<input id="densityInput" type="number" inputmode="decimal" step="0.1" placeholder="e.g. 21.4" />
-					<div class="suffix">μ m^{-2}</div>
+					<div class="suffix">μm⁻²</div>
 				</div>
 				<div class="hint" id="densityHint">Enter an emitter density to derive temperature and PL amplitude.</div>
 			</div>
+
+			<div class="field">
+				<label for="volumetricInput">Emitter density (volumetric)</label>
+				<div class="field-row">
+					<input id="volumetricInput" type="number" inputmode="decimal" step="any" placeholder="e.g. 5e13" />
+					<div class="suffix">cm⁻³</div>
+				</div>
+				<div class="hint" id="volumetricHint">Enter a volumetric density to derive the other values.</div>
+			</div>
+
+			<div class="field">
+				<label for="ppmInput">Chemical density</label>
+				<div class="field-row">
+					<input id="ppmInput" type="number" inputmode="decimal" step="any" placeholder="e.g. 0.001" />
+					<div class="suffix">ppm</div>
+				</div>
+				<div class="hint" id="ppmHint">Enter a chemical density to derive the other values.</div>
+			</div>
 		</section>
 
+		<div class="main-column">
 		<section class="output" aria-label="results">
 			<strong>Current result</strong>
 			<div class="output-grid">
@@ -261,56 +409,286 @@
 					<span class="meta" id="amplitudeMeta">Waiting for input</span>
 				</div>
 				<div class="stat">
-					<span class="name">Emitter density</span>
+					<span class="name">Emitter density (areal)</span>
 					<span class="value" id="densityValue">-</span>
 					<span class="meta" id="densityMeta">Waiting for input</span>
 				</div>
+				<div class="stat">
+					<span class="name">Emitter density (volumetric)</span>
+					<span class="value" id="volumetricValue">-</span>
+					<span class="meta" id="volumetricMeta">Waiting for input</span>
+				</div>
+				<div class="stat">
+					<span class="name">Chemical density</span>
+					<span class="value" id="ppmValue">-</span>
+					<span class="meta" id="ppmMeta">Waiting for input</span>
+				</div>
 			</div>
 			<div class="footer-note" id="footnote">
-				Results use linear interpolation between table records and linear extrapolation outside the recorded temperature range of 390 to 580 °C.
+				Results use linear interpolation between table records. Values outside the recorded temperature range are not extrapolated.
 			</div>
 		</section>
+
+		<section class="output" aria-label="annealing curve">
+			<div class="plot-header">
+				<strong>PL signal vs annealing temperature</strong>
+				<div class="legend">
+					<span><svg width="10" height="10"><circle cx="5" cy="5" r="3.5" fill="#9dbdc4" fill-opacity="0.75" /></svg>Measured samples</span>
+					<span><svg width="20" height="10"><line x1="0" y1="5" x2="20" y2="5" stroke="#2ed3e6" stroke-width="2" /></svg>Mean per temperature (interpolated)</span>
+					<span><svg width="20" height="10"><line x1="0" y1="5" x2="20" y2="5" stroke="#ff9142" stroke-width="1.5" stroke-dasharray="4 3" /></svg>Current value</span>
+					<span><svg width="14" height="10"><rect width="14" height="10" rx="2" fill="#ff9142" fill-opacity="0.25" /></svg>Uncertainty range</span>
+				</div>
+			</div>
+			<svg id="plot" viewBox="0 0 800 380" role="img" aria-label="PL amplitude versus annealing temperature, log scale"></svg>
+		</section>
+		</div>
+		</div>
 	</main>
 
+	<script type="application/json" id="embeddedData">
+{
+  "center": "T",
+  "label": "T Centres",
+  "wavelength_nm": 1326.0,
+  "PL_to_emitter_density_conversion_factor": 0.004164,
+  "PL_to_emitter_density_conversion_factor_uncertainty": 0.003085,
+  "PL_setups": {"Oslo":{"factor": 1.0, "uncertainty": 0.0}, "KK2":{"factor": 100.0, "uncertainty": 50 }},
+  "RTP_tool_offsets_C": {"AccuThermo_HCO": 0, "Jipelec_DTU": 10},
+  "records": [
+    {
+      "annealing_temperature_C": 390.0,
+      "amplitude_counts_per_s": 1.483582150108077,
+      "amplitude_uncertainty_counts_per_s": 0.3025142056644097,
+      "subject_id": "B047002A37"
+    },
+    {
+      "annealing_temperature_C": 405.0,
+      "amplitude_counts_per_s": 5.542886678329312,
+      "amplitude_uncertainty_counts_per_s": 0.38546097613359437,
+      "subject_id": "B047002A38"
+    },
+    {
+      "annealing_temperature_C": 420.0,
+      "amplitude_counts_per_s": 19.867287339158324,
+      "amplitude_uncertainty_counts_per_s": 0.38568246273204515,
+      "subject_id": "B047002A39"
+    },
+    {
+      "annealing_temperature_C": 435.0,
+      "amplitude_counts_per_s": 83.9060014223177,
+      "amplitude_uncertainty_counts_per_s": 0.615734443643324,
+      "subject_id": "B047002A40"
+    },
+    {
+      "annealing_temperature_C": 450.0,
+      "amplitude_counts_per_s": 134.58758020242107,
+      "amplitude_uncertainty_counts_per_s": 0.8476593102466727,
+      "subject_id": "B047002A41"
+    },
+    {
+      "annealing_temperature_C": 465.0,
+      "amplitude_counts_per_s": 469.8825364704692,
+      "amplitude_uncertainty_counts_per_s": 2.410269744048415,
+      "subject_id": "B047002A42"
+    },
+    {
+      "annealing_temperature_C": 465.0,
+      "amplitude_counts_per_s": 448.64753397667766,
+      "amplitude_uncertainty_counts_per_s": 2.980956199715506,
+      "subject_id": "B047002A860001"
+    },
+    {
+      "annealing_temperature_C": 480.0,
+      "amplitude_counts_per_s": 446.419096907854,
+      "amplitude_uncertainty_counts_per_s": 3.133651911470639,
+      "subject_id": "B047002A860002"
+    },
+    {
+      "annealing_temperature_C": 495.0,
+      "amplitude_counts_per_s": 1615.1526213040945,
+      "amplitude_uncertainty_counts_per_s": 10.267149343405885,
+      "subject_id": "B047002A860003"
+    },
+    {
+      "annealing_temperature_C": 510.0,
+      "amplitude_counts_per_s": 5914.0944874448505,
+      "amplitude_uncertainty_counts_per_s": 37.65264606947411,
+      "subject_id": "B047002A860004"
+    },
+    {
+      "annealing_temperature_C": 515.0,
+      "amplitude_counts_per_s": 5689.764098693815,
+      "amplitude_uncertainty_counts_per_s": 35.155734690716955,
+      "subject_id": "B047002A860011"
+    },
+    {
+      "annealing_temperature_C": 520.0,
+      "amplitude_counts_per_s": 7467.668811752438,
+      "amplitude_uncertainty_counts_per_s": 47.619804324688,
+      "subject_id": "B047002A860012"
+    },
+    {
+      "annealing_temperature_C": 525.0,
+      "amplitude_counts_per_s": 7176.216346480185,
+      "amplitude_uncertainty_counts_per_s": 42.69199264752021,
+      "subject_id": "B047002A860005"
+    },
+    {
+      "annealing_temperature_C": 525.0,
+      "amplitude_counts_per_s": 7413.043630133989,
+      "amplitude_uncertainty_counts_per_s": 46.146857835036435,
+      "subject_id": "B047002A860013"
+    },
+    {
+      "annealing_temperature_C": 525.0,
+      "amplitude_counts_per_s": 6154.887428959789,
+      "amplitude_uncertainty_counts_per_s": 39.695334116064934,
+      "subject_id": "B047002A880006"
+    },
+    {
+      "annealing_temperature_C": 530.0,
+      "amplitude_counts_per_s": 8192.691457049,
+      "amplitude_uncertainty_counts_per_s": 51.07711815031601,
+      "subject_id": "B047002A860014"
+    },
+    {
+      "annealing_temperature_C": 535.0,
+      "amplitude_counts_per_s": 6408.602761757559,
+      "amplitude_uncertainty_counts_per_s": 38.2926098020461,
+      "subject_id": "B047002A860015"
+    },
+    {
+      "annealing_temperature_C": 540.0,
+      "amplitude_counts_per_s": 4716.549913689548,
+      "amplitude_uncertainty_counts_per_s": 28.400774283293153,
+      "subject_id": "B047002A860006"
+    },
+    {
+      "annealing_temperature_C": 555.0,
+      "amplitude_counts_per_s": 560.3507358470869,
+      "amplitude_uncertainty_counts_per_s": 3.522649943148887,
+      "subject_id": "B047002A860007"
+    },
+    {
+      "annealing_temperature_C": 570.0,
+      "amplitude_counts_per_s": 28.99279221180675,
+      "amplitude_uncertainty_counts_per_s": 0.5782089660793661,
+      "subject_id": "B047002A860008"
+    },
+    {
+      "annealing_temperature_C": 585.0,
+      "amplitude_counts_per_s": 7.067209045741781,
+      "amplitude_uncertainty_counts_per_s": 0.5226253773770253,
+      "subject_id": "B047002A860009"
+    }
+  ]
+}
+	</script>
 	<script>
 		const DATA_FILE = "T_center_amplitude_vs_temperature.json";
-	    const FALLBACK_CONVERSION_FACTOR = 0.00232142857;
+	    const FALLBACK_CONVERSION_FACTOR = 0.004164;
+		const MEMBRANE_THICKNESS_NM = 220;
+		const SI_ATOM_DENSITY_CM3 = 5.0e22;
+		// μm⁻² -> cm⁻²  is ×1e8; dividing by the thickness in cm gives cm⁻³.
+		const AREAL_TO_VOLUMETRIC = 1e8 / (MEMBRANE_THICKNESS_NM * 1e-7);
 		const DECIMALS = {
 			temperature: 1,
 			amplitude: 2,
 			density: 3
 		};
-
-		const inputs = {
-			temperature: document.getElementById("temperatureInput"),
-			amplitude: document.getElementById("amplitudeInput"),
-			density: document.getElementById("densityInput")
+		const SIGNIFICANT_DIGITS = {
+			volumetric: 4,
+			ppm: 4
 		};
+		const KINDS = ["temperature", "amplitude", "density", "volumetric", "ppm"];
+		const DENSITY_KINDS = ["density", "volumetric", "ppm"];
+		const TEMPERATURE_PLACEHOLDER = "e.g. 512.5";
 
-		const outputs = {
-			temperature: document.getElementById("temperatureValue"),
-			amplitude: document.getElementById("amplitudeValue"),
-			density: document.getElementById("densityValue"),
-			temperatureMeta: document.getElementById("temperatureMeta"),
-			amplitudeMeta: document.getElementById("amplitudeMeta"),
-			densityMeta: document.getElementById("densityMeta")
-		};
-
-		const hints = {
-			temperature: document.getElementById("temperatureHint"),
-			amplitude: document.getElementById("amplitudeHint"),
-			density: document.getElementById("densityHint")
-		};
+		const inputs = {};
+		const hints = {};
+		const outputs = {};
+		for (const kind of KINDS) {
+			inputs[kind] = document.getElementById(`${kind}Input`);
+			hints[kind] = document.getElementById(`${kind}Hint`);
+			outputs[kind] = document.getElementById(`${kind}Value`);
+			outputs[`${kind}Meta`] = document.getElementById(`${kind}Meta`);
+		}
+		const toolSelect = document.getElementById("toolSelect");
+		const setupSelect = document.getElementById("setupSelect");
 
 		const status = document.getElementById("status");
+		const plot = document.getElementById("plot");
 		let dataModel = null;
 		let updateLock = false;
+		let lastSourceKind = null;
 
 		function formatNumber(value, kind) {
 			if (!Number.isFinite(value)) {
 				return "-";
 			}
+			if (kind in SIGNIFICANT_DIGITS) {
+				return value.toPrecision(SIGNIFICANT_DIGITS[kind]);
+			}
 			return value.toFixed(DECIMALS[kind]);
+		}
+
+		function formatPlusMinus(value, relative, kind) {
+			if (!relative || !Number.isFinite(value)) {
+				return formatNumber(value, kind);
+			}
+			return `${formatNumber(value, kind)} ± ${formatNumber(Math.abs(value) * relative, kind)}`;
+		}
+
+		// Returns HTML such as "4.55 × 10<sup>12</sup>", or "(4.55 ± 3.37) × 10<sup>12</sup>"
+		// when a relative uncertainty is given.
+		function formatScientific(value, digits = 3, relative = 0) {
+			if (!Number.isFinite(value)) {
+				return "-";
+			}
+			if (value === 0) {
+				return "0";
+			}
+			const [mantissa, exponentText] = value.toExponential(digits - 1).split("e");
+			const exponent = Number(exponentText);
+			if (!relative) {
+				return `${mantissa} × 10<sup>${exponent}</sup>`;
+			}
+			const sigma = (Math.abs(value) * relative) / 10 ** exponent;
+			return `(${mantissa} ± ${sigma.toFixed(digits - 1)}) × 10<sup>${exponent}</sup>`;
+		}
+
+		function formatPercent(relative) {
+			return `${Math.round(relative * 100)} %`;
+		}
+
+		function displayName(key) {
+			return key.replace(/_/g, " ");
+		}
+
+		// The RTP tool and PL setup currently chosen in the drop-downs.
+		function currentSettings() {
+			const tool = dataModel.tools.find((entry) => entry.name === toolSelect.value) ?? dataModel.tools[0];
+			const setup = dataModel.setups.find((entry) => entry.name === setupSelect.value) ?? dataModel.setups[0];
+			return {
+				tool,
+				setup,
+				setupRelative: setup.factor > 0 ? setup.uncertainty / setup.factor : 0,
+				factorRelative: dataModel.conversionFactorUncertainty / dataModel.conversionFactor
+			};
+		}
+
+		// The curve is recorded on the reference RTP tool; other tools are shifted by their offset.
+		function toToolTemperature(referenceTemperature, settings) {
+			return referenceTemperature + settings.tool.offset;
+		}
+
+		function formatToolTemperature(referenceTemperature, settings) {
+			return formatNumber(toToolTemperature(referenceTemperature, settings), "temperature");
+		}
+
+		function toolRangeText(settings) {
+			const range = dataModel.temperatureRange;
+			return `${formatToolTemperature(range.min, settings)} to ${formatToolTemperature(range.max, settings)} °C`;
 		}
 
 		function averageByTemperature(records) {
@@ -343,32 +721,15 @@
 				.sort((left, right) => left.temperature - right.temperature);
 		}
 
+		// Curve is sorted by temperature; x must already lie inside the recorded range.
 		function interpolate(points, x, xKey, yKey) {
-			if (!points.length) {
-				return NaN;
-			}
-			if (points.length === 1) {
-				return points[0][yKey];
-			}
-
-			const ordered = points.slice().sort((left, right) => left[xKey] - right[xKey]);
-			if (x <= ordered[0][xKey]) {
-				return lerpPoint(ordered[0], ordered[1], x, xKey, yKey);
-			}
-
-			const lastIndex = ordered.length - 1;
-			if (x >= ordered[lastIndex][xKey]) {
-				return lerpPoint(ordered[lastIndex - 1], ordered[lastIndex], x, xKey, yKey);
-			}
-
-			for (let index = 0; index < ordered.length - 1; index += 1) {
-				const left = ordered[index];
-				const right = ordered[index + 1];
+			for (let index = 0; index < points.length - 1; index += 1) {
+				const left = points[index];
+				const right = points[index + 1];
 				if (x >= left[xKey] && x <= right[xKey]) {
 					return lerpPoint(left, right, x, xKey, yKey);
 				}
 			}
-
 			return NaN;
 		}
 
@@ -384,35 +745,6 @@
 			return y0 + ratio * (y1 - y0);
 		}
 
-		function invertInterpolation(points, y, xKey, yKey) {
-			if (!points.length) {
-				return NaN;
-			}
-			if (points.length === 1) {
-				return points[0][xKey];
-			}
-
-			const ordered = points.slice().sort((left, right) => left[yKey] - right[yKey]);
-			if (y <= ordered[0][yKey]) {
-				return inverseLerpPoint(ordered[0], ordered[1], y, xKey, yKey);
-			}
-
-			const lastIndex = ordered.length - 1;
-			if (y >= ordered[lastIndex][yKey]) {
-				return inverseLerpPoint(ordered[lastIndex - 1], ordered[lastIndex], y, xKey, yKey);
-			}
-
-			for (let index = 0; index < ordered.length - 1; index += 1) {
-				const left = ordered[index];
-				const right = ordered[index + 1];
-				if (y >= left[yKey] && y <= right[yKey]) {
-					return inverseLerpPoint(left, right, y, xKey, yKey);
-				}
-			}
-
-			return NaN;
-		}
-
 		function inverseLerpPoint(left, right, y, xKey, yKey) {
 			const y0 = left[yKey];
 			const y1 = right[yKey];
@@ -425,6 +757,55 @@
 			return x0 + ratio * (x1 - x0);
 		}
 
+		// Temperature of the first segment (in the given order) whose amplitude span contains y.
+		function firstCrossing(segments, y) {
+			for (const [left, right] of segments) {
+				const low = Math.min(left.amplitude, right.amplitude);
+				const high = Math.max(left.amplitude, right.amplitude);
+				if (y >= low && y <= high) {
+					return inverseLerpPoint(left, right, y, "temperature", "amplitude");
+				}
+			}
+			return NaN;
+		}
+
+		// The curve is split at its maximum. The rising edge reports its lowest-temperature
+		// crossing and the falling edge its highest-temperature crossing, so noise near the
+		// peak cannot produce more than two temperatures. NaN means that edge has no crossing.
+		function edgeCrossings(amplitude) {
+			if (amplitude > dataModel.peak.amplitude) {
+				return { rising: NaN, falling: NaN };
+			}
+			return {
+				rising: firstCrossing(dataModel.risingSegments, amplitude),
+				falling: firstCrossing(dataModel.fallingSegments, amplitude)
+			};
+		}
+
+		// Temperature range on each edge for amplitudes within ±relative of the central value.
+		// An infinite bound means the range continues past the measured temperatures.
+		function temperatureBands(amplitude, relative) {
+			const peak = dataModel.peak;
+			const lowAmplitude = amplitude * (1 - relative);
+			const highAmplitude = amplitude * (1 + relative);
+			if (lowAmplitude > peak.amplitude) {
+				return { rising: null, falling: null };
+			}
+			const atLow = lowAmplitude > 0 ? edgeCrossings(lowAmplitude) : { rising: NaN, falling: NaN };
+			const atHigh = highAmplitude >= peak.amplitude
+				? { rising: peak.temperature, falling: peak.temperature }
+				: edgeCrossings(highAmplitude);
+			// No crossing at the high end means the whole range lies below that edge's data.
+			return {
+				rising: Number.isFinite(atHigh.rising)
+					? { low: Number.isFinite(atLow.rising) ? atLow.rising : -Infinity, high: atHigh.rising }
+					: null,
+				falling: Number.isFinite(atHigh.falling)
+					? { low: atHigh.falling, high: Number.isFinite(atLow.falling) ? atLow.falling : Infinity }
+					: null
+			};
+		}
+
 		function readNumericInput(input) {
 			const value = input.value.trim();
 			if (value === "") {
@@ -434,63 +815,220 @@
 			return Number.isFinite(parsed) ? parsed : NaN;
 		}
 
-		function setStatus(message, isError = false) {
+		function setStatus(message, level = null) {
 			status.textContent = message;
-			status.classList.toggle("error", isError);
+			status.classList.toggle("error", level === "error");
+			status.classList.toggle("warning", level === "warning");
 		}
 
 		function clearOutputs() {
-			outputs.temperature.textContent = "-";
-			outputs.amplitude.textContent = "-";
-			outputs.density.textContent = "-";
-			outputs.temperatureMeta.textContent = "Waiting for input";
-			outputs.amplitudeMeta.textContent = "Waiting for input";
-			outputs.densityMeta.textContent = "Waiting for input";
+			for (const kind of KINDS) {
+				outputs[kind].textContent = "-";
+				outputs[`${kind}Meta`].textContent = "Waiting for input";
+			}
 		}
 
-		function updateHints(sourceKind, sourceValue, result) {
+		// Relative uncertainties combine in quadrature. Each result carries the uncertainty of
+		// the conversion factors between it and the input: the PL setup factor links the
+		// measured PL to the reference curve, the PL→density factor links the curve to densities.
+		function uncertaintyParts(sourceKind, settings) {
+			const setupPart = settings.setupRelative > 0
+				? [{ label: `${displayName(settings.setup.name)} setup factor`, relative: settings.setupRelative }]
+				: [];
+			const factorPart = settings.factorRelative > 0
+				? [{ label: "PL→density factor", relative: settings.factorRelative }]
+				: [];
+			if (sourceKind === "temperature") {
+				return { referenceAmplitude: [], amplitude: setupPart, density: factorPart };
+			}
+			if (sourceKind === "amplitude") {
+				return { referenceAmplitude: setupPart, amplitude: [], density: [...setupPart, ...factorPart] };
+			}
+			return { referenceAmplitude: factorPart, amplitude: [...factorPart, ...setupPart], density: [] };
+		}
+
+		function combinedRelative(parts) {
+			return Math.hypot(...parts.map((part) => part.relative));
+		}
+
+		function referenceToResult(referenceAmplitude, sourceKind, settings) {
+			const parts = uncertaintyParts(sourceKind, settings);
+			const density = referenceAmplitude * dataModel.conversionFactor;
+			const volumetric = density * AREAL_TO_VOLUMETRIC;
+			return {
+				referenceAmplitude,
+				referenceRelative: combinedRelative(parts.referenceAmplitude),
+				amplitude: referenceAmplitude / settings.setup.factor,
+				amplitudeRelative: combinedRelative(parts.amplitude),
+				amplitudeParts: parts.amplitude,
+				density,
+				volumetric,
+				ppm: (volumetric / SI_ATOM_DENSITY_CM3) * 1e6,
+				densityRelative: combinedRelative(parts.density),
+				densityParts: parts.density
+			};
+		}
+
+		function computeFromTemperature(toolTemperature, settings) {
 			const range = dataModel.temperatureRange;
-			const amplitudeRange = dataModel.amplitudeRange;
-			const densityRange = dataModel.densityRange;
-			const sourceLabel = sourceKind === "temperature" ? "temperature" : sourceKind === "amplitude" ? "PL amplitude" : "emitter density";
-
-			hints.temperature.textContent = sourceKind === "temperature"
-				? `Used ${formatNumber(sourceValue, "temperature")} °C as the input. The table spans ${formatNumber(range.min, "temperature")} to ${formatNumber(range.max, "temperature")} °C.`
-				: `Derived from ${sourceLabel}. The table spans ${formatNumber(range.min, "temperature")} to ${formatNumber(range.max, "temperature")} °C.`;
-			hints.amplitude.textContent = sourceKind === "amplitude"
-				? `Used ${formatNumber(sourceValue, "amplitude")} counts/s as the input. The recorded amplitude range is ${formatNumber(amplitudeRange.min, "amplitude")} to ${formatNumber(amplitudeRange.max, "amplitude")} counts/s.`
-				: `Derived via interpolation from temperature and then converted to density with the JSON ratio.`;
-			hints.density.textContent = sourceKind === "density"
-				? `Used ${formatNumber(sourceValue, "density")} emitters as the input. The derived PL amplitude is ${formatNumber(result.amplitude, "amplitude")} counts/s.`
-				: `Derived from PL amplitude using the file's conversion factor.`;
-
-			outputs.temperatureMeta.textContent = `Table range: ${formatNumber(range.min, "temperature")} to ${formatNumber(range.max, "temperature")} °C`;
-			outputs.amplitudeMeta.textContent = `Table range: ${formatNumber(amplitudeRange.min, "amplitude")} to ${formatNumber(amplitudeRange.max, "amplitude")} counts/s`;
-			outputs.densityMeta.textContent = `Range from factor: ${formatNumber(densityRange.min, "density")} to ${formatNumber(densityRange.max, "density")} emitters`;
+			const referenceTemperature = toolTemperature - settings.tool.offset;
+			const clamped = Math.min(Math.max(referenceTemperature, range.min), range.max);
+			const referenceAmplitude = interpolate(dataModel.amplitudeCurve, clamped, "temperature", "amplitude");
+			const warning = clamped !== referenceTemperature
+				? `${formatNumber(toolTemperature, "temperature")} °C is outside the measured range of ${toolRangeText(settings)} on ${displayName(settings.tool.name)}. Showing values for ${formatToolTemperature(clamped, settings)} °C instead; no extrapolation is done.`
+				: null;
+			return {
+				...referenceToResult(referenceAmplitude, "temperature", settings),
+				solutions: [{ edge: null, temperature: clamped, band: null }],
+				warning
+			};
 		}
 
-		function computeFromTemperature(temperature) {
-			const amplitude = interpolate(dataModel.amplitudeCurve, temperature, "temperature", "amplitude");
-			const density = amplitude * dataModel.conversionFactor;
-			return { temperature, amplitude, density };
+		function computeFromReferenceAmplitude(referenceAmplitude, sourceKind, settings) {
+			const result = referenceToResult(referenceAmplitude, sourceKind, settings);
+			if (!(referenceAmplitude > 0)) {
+				return { ...result, solutions: [], warning: "The value must be greater than zero." };
+			}
+
+			const crossings = edgeCrossings(referenceAmplitude);
+			const bands = result.referenceRelative > 0
+				? temperatureBands(referenceAmplitude, result.referenceRelative)
+				: { rising: null, falling: null };
+			const solutions = ["rising", "falling"]
+				.map((edge) => ({ edge, temperature: crossings[edge], band: bands[edge] }))
+				.filter((solution) => Number.isFinite(solution.temperature) || solution.band);
+			// At the peak both edges meet in one point.
+			if (solutions.length === 2 && solutions[0].temperature === solutions[1].temperature) {
+				solutions.pop();
+			}
+
+			const curve = dataModel.amplitudeCurve;
+			const peak = dataModel.peak;
+			const referenceSetup = displayName(dataModel.referenceSetup);
+			const notes = [];
+			if (referenceAmplitude > peak.amplitude) {
+				notes.push(`This is above the peak PL of ${formatNumber(peak.amplitude, "amplitude")} counts/s on ${referenceSetup} (at ${formatToolTemperature(peak.temperature, settings)} °C), so no annealing temperature in the data reaches it.`);
+			} else {
+				if (!Number.isFinite(crossings.rising)) {
+					notes.push(`It is below the lowest measured value on the rising edge (${formatNumber(curve[0].amplitude, "amplitude")} counts/s on ${referenceSetup} at ${formatToolTemperature(curve[0].temperature, settings)} °C).`);
+				}
+				if (!Number.isFinite(crossings.falling)) {
+					const last = curve[curve.length - 1];
+					notes.push(`It is below the lowest measured value on the falling edge (${formatNumber(last.amplitude, "amplitude")} counts/s on ${referenceSetup} at ${formatToolTemperature(last.temperature, settings)} °C).`);
+				}
+			}
+			if (notes.length && solutions.some((solution) => solution.band)) {
+				notes.push("Within the uncertainty, the temperature ranges shown are still possible.");
+			}
+
+			return { ...result, solutions, warning: notes.length ? notes.join(" ") : null };
 		}
 
-		function computeFromAmplitude(amplitude) {
-			const temperature = invertInterpolation(dataModel.amplitudeCurve, amplitude, "temperature", "amplitude");
-			const density = amplitude * dataModel.conversionFactor;
-			return { temperature, amplitude, density };
+		function toReferenceAmplitude(kind, value, settings) {
+			if (kind === "amplitude") {
+				return value * settings.setup.factor;
+			}
+			const density = kind === "density"
+				? value
+				: kind === "volumetric"
+					? value / AREAL_TO_VOLUMETRIC
+					: (value * 1e-6 * SI_ATOM_DENSITY_CM3) / AREAL_TO_VOLUMETRIC;
+			return density / dataModel.conversionFactor;
 		}
 
-		function computeFromDensity(density) {
-			const amplitude = density / dataModel.conversionFactor;
-			const temperature = invertInterpolation(dataModel.amplitudeCurve, amplitude, "temperature", "amplitude");
-			return { temperature, amplitude, density };
+		function formatBand(band, settings) {
+			const range = dataModel.temperatureRange;
+			const low = Number.isFinite(band.low)
+				? formatToolTemperature(band.low, settings)
+				: `<${formatToolTemperature(range.min, settings)}`;
+			const high = Number.isFinite(band.high)
+				? formatToolTemperature(band.high, settings)
+				: `>${formatToolTemperature(range.max, settings)}`;
+			return `${low}–${high}`;
 		}
 
-		function renderResults(result) {
-			outputs.temperature.textContent = formatNumber(result.temperature, "temperature");
-			outputs.amplitude.textContent = formatNumber(result.amplitude, "amplitude");
-			outputs.density.textContent = formatNumber(result.density, "density");
+		function centralTemperatures(result) {
+			return result.solutions.map((solution) => solution.temperature).filter(Number.isFinite);
+		}
+
+		function describeUncertainty(relative, parts) {
+			return `±${formatPercent(relative)} from the ${parts.map((part) => `${part.label} (±${formatPercent(part.relative)})`).join(" and ")}`;
+		}
+
+		function renderResults(result, settings) {
+			const unit = (text) => ` <span class="unit">${text}</span>`;
+			const temperatures = centralTemperatures(result);
+			const bands = result.solutions.filter((solution) => solution.band);
+			outputs.temperature.innerHTML = temperatures.length
+				? temperatures.map((t) => formatToolTemperature(t, settings)).join(" / ") + unit("°C")
+				: "none";
+			if (bands.length) {
+				outputs.temperature.innerHTML += `<span class="range">Range: ${bands
+					.map((solution) => `${formatBand(solution.band, settings)} (${solution.edge})`)
+					.join(" · ")} °C</span>`;
+			}
+			outputs.amplitude.innerHTML = formatPlusMinus(result.amplitude, result.amplitudeRelative, "amplitude") + unit("counts/s");
+			outputs.density.innerHTML = formatPlusMinus(result.density, result.densityRelative, "density") + unit("μm⁻²");
+			outputs.volumetric.innerHTML = formatScientific(result.volumetric, 3, result.densityRelative) + unit("cm⁻³");
+			outputs.ppm.innerHTML = formatScientific(result.ppm, 3, result.densityRelative) + unit("ppm");
+
+			const toolName = displayName(settings.tool.name);
+			const setupName = displayName(settings.setup.name);
+			outputs.temperatureMeta.textContent = bands.length
+				? `On ${toolName}; range from ${describeUncertainty(result.referenceRelative, uncertaintyParts(lastSourceKind, settings).referenceAmplitude)}`
+				: temperatures.length === 2
+					? `On ${toolName}: rising edge / falling edge of the annealing curve`
+					: `On ${toolName}. Table range: ${toolRangeText(settings)}`;
+			outputs.amplitudeMeta.textContent = result.amplitudeRelative > 0
+				? `On ${setupName}; ${describeUncertainty(result.amplitudeRelative, result.amplitudeParts)}`
+				: `On ${setupName}`;
+			const densityText = result.densityRelative > 0
+				? describeUncertainty(result.densityRelative, result.densityParts)
+				: null;
+			outputs.densityMeta.textContent = densityText ?? "Used as the input or converted exactly";
+			outputs.volumetricMeta.textContent = densityText ?? `Areal density ÷ ${MEMBRANE_THICKNESS_NM} nm membrane, in cm⁻³`;
+			outputs.ppmMeta.textContent = densityText ?? "Emitters per 10⁶ silicon atoms";
+		}
+
+		function updateHints(sourceKind, result, settings) {
+			const toolName = displayName(settings.tool.name);
+			const setupName = displayName(settings.setup.name);
+			const referenceTool = displayName(dataModel.referenceTool);
+			const referenceSetup = displayName(dataModel.referenceSetup);
+			const temperatures = centralTemperatures(result);
+			const edges = result.solutions.filter((solution) => Number.isFinite(solution.temperature));
+
+			if (sourceKind === "temperature") {
+				hints.temperature.textContent = settings.tool.offset
+					? `Used as the input, on ${toolName} (${settings.tool.offset > 0 ? "+" : ""}${settings.tool.offset} °C relative to ${referenceTool}). The table spans ${toolRangeText(settings)} on this tool.`
+					: `Used as the input. The table spans ${toolRangeText(settings)}.`;
+			} else if (temperatures.length === 2) {
+				hints.temperature.textContent = `Two annealing temperatures on ${toolName} give this value: ${formatToolTemperature(temperatures[0], settings)} °C on the rising edge and ${formatToolTemperature(temperatures[1], settings)} °C on the falling edge.`;
+			} else if (temperatures.length === 1) {
+				const edge = edges[0].edge ? ` on the ${edges[0].edge} edge` : "";
+				hints.temperature.textContent = `One annealing temperature on ${toolName} gives this value: ${formatToolTemperature(temperatures[0], settings)} °C${edge}.`;
+			} else {
+				hints.temperature.textContent = "No annealing temperature in the measured range gives this value.";
+			}
+
+			if (sourceKind === "amplitude") {
+				hints.amplitude.textContent = settings.setup.factor === 1 && !settings.setup.uncertainty
+					? "Used as the input."
+					: `Used as the input, measured on ${setupName}: × ${settings.setup.factor} ± ${settings.setup.uncertainty} gives ${formatPlusMinus(result.referenceAmplitude, result.referenceRelative, "amplitude")} counts/s on ${referenceSetup}.`;
+			} else {
+				hints.amplitude.textContent = settings.setup.factor === 1 && !settings.setup.uncertainty
+					? "Interpolated from the mean PL at each annealing temperature."
+					: `Interpolated from the curve (${formatNumber(result.referenceAmplitude, "amplitude")} counts/s on ${referenceSetup}) and divided by the ${setupName} factor of ${settings.setup.factor} ± ${settings.setup.uncertainty}.`;
+			}
+
+			const derivedNote = {
+				density: `PL amplitude on ${referenceSetup} × ${dataModel.conversionFactor} ± ${dataModel.conversionFactorUncertainty}.`,
+				volumetric: `Areal density spread over the ${MEMBRANE_THICKNESS_NM} nm membrane thickness.`,
+				ppm: `Volumetric density ÷ ${SI_ATOM_DENSITY_CM3.toExponential(2)} Si atoms/cm³ × 10⁶.`
+			};
+			for (const kind of DENSITY_KINDS) {
+				hints[kind].textContent = kind === sourceKind ? "Used as the input." : derivedNote[kind];
+			}
 		}
 
 		function recalculate(sourceKind) {
@@ -498,35 +1036,59 @@
 				return;
 			}
 
-			const sourceInput = inputs[sourceKind];
-			const value = readNumericInput(sourceInput);
+			const value = readNumericInput(inputs[sourceKind]);
 
 			if (value === null) {
+				lastSourceKind = null;
 				clearOutputs();
-				setStatus("Enter a value in any one field to calculate the other two.");
+				inputs.temperature.placeholder = TEMPERATURE_PLACEHOLDER;
+				renderPlot(null, currentSettings());
+				setStatus("Enter a value in any one field to calculate the others.");
 				return;
 			}
 
 			if (Number.isNaN(value)) {
-				setStatus(`The ${sourceKind} input is not a valid number.`, true);
+				setStatus(`The ${sourceKind} input is not a valid number.`, "error");
 				return;
 			}
 
+			lastSourceKind = sourceKind;
+			const settings = currentSettings();
 			const result = sourceKind === "temperature"
-				? computeFromTemperature(value)
-				: sourceKind === "amplitude"
-					? computeFromAmplitude(value)
-					: computeFromDensity(value);
+				? computeFromTemperature(value, settings)
+				: computeFromReferenceAmplitude(toReferenceAmplitude(sourceKind, value, settings), sourceKind, settings);
+			const temperatures = centralTemperatures(result);
 
 			updateLock = true;
-			inputs.temperature.value = sourceKind === "temperature" ? value : formatNumber(result.temperature, "temperature");
-			inputs.amplitude.value = sourceKind === "amplitude" ? value : formatNumber(result.amplitude, "amplitude");
-			inputs.density.value = sourceKind === "density" ? value : formatNumber(result.density, "density");
+			for (const kind of KINDS) {
+				if (kind === sourceKind) {
+					continue;
+				}
+				if (kind === "temperature") {
+					// A number input can hold only one value; with two solutions it stays
+					// empty and lists both temperatures in its placeholder.
+					const single = temperatures.length === 1;
+					inputs.temperature.value = single ? formatToolTemperature(temperatures[0], settings) : "";
+					inputs.temperature.placeholder = temperatures.length === 2
+						? `${formatToolTemperature(temperatures[0], settings)} or ${formatToolTemperature(temperatures[1], settings)}`
+						: single ? TEMPERATURE_PLACEHOLDER : "no solution";
+				} else {
+					inputs[kind].value = formatNumber(result[kind], kind);
+				}
+			}
+			if (sourceKind === "temperature") {
+				inputs.temperature.placeholder = TEMPERATURE_PLACEHOLDER;
+			}
 			updateLock = false;
 
-			renderResults(result);
-			updateHints(sourceKind, value, result);
-			setStatus(`Loaded ${dataModel.recordCount} records from the JSON table. Values are interpolated linearly and extrapolated at the ends.`);
+			renderResults(result, settings);
+			updateHints(sourceKind, result, settings);
+			renderPlot(result, settings);
+			if (result.warning) {
+				setStatus(result.warning, "warning");
+			} else {
+				setStatus(`Loaded ${dataModel.recordCount} records from the JSON table. Values are interpolated linearly between the mean PL at each temperature.`);
+			}
 		}
 
 		function wireInput(kind) {
@@ -534,15 +1096,251 @@
 			input.addEventListener("input", () => recalculate(kind));
 		}
 
-		async function loadModel() {
+		// Changing the tool or setup reinterprets whichever field was typed into last.
+		function onSettingsChange() {
+			if (!dataModel) {
+				return;
+			}
+			if (lastSourceKind) {
+				recalculate(lastSourceKind);
+			} else {
+				renderPlot(null, currentSettings());
+			}
+		}
+
+		function fillSelect(select, entries, describe) {
+			select.replaceChildren();
+			for (const entry of entries) {
+				const option = document.createElement("option");
+				option.value = entry.name;
+				option.textContent = describe(entry);
+				select.appendChild(option);
+			}
+		}
+
+		const SVG_NS = "http://www.w3.org/2000/svg";
+
+		function svgElement(name, attributes, parent) {
+			const element = document.createElementNS(SVG_NS, name);
+			for (const [key, value] of Object.entries(attributes)) {
+				element.setAttribute(key, value);
+			}
+			parent.appendChild(element);
+			return element;
+		}
+
+		function svgText(content, attributes, parent) {
+			const element = svgElement("text", attributes, parent);
+			element.textContent = content;
+			return element;
+		}
+
+		// Temperatures are drawn on the selected RTP tool; PL stays on the reference setup,
+		// since the measured curve has no setup uncertainty in that frame.
+		function renderPlot(result, settings) {
+			if (!dataModel) {
+				return;
+			}
+			plot.replaceChildren();
+
+			const width = 800;
+			const height = 380;
+			const margin = { top: 20, right: 24, bottom: 48, left: 64 };
+			const innerLeft = margin.left;
+			const innerRight = width - margin.right;
+			const innerTop = margin.top;
+			const innerBottom = height - margin.bottom;
+
+			const offset = settings.tool.offset;
+			const xMin = Math.floor((dataModel.temperatureRange.min + offset - 10) / 20) * 20;
+			const xMax = Math.ceil((dataModel.temperatureRange.max + offset + 10) / 20) * 20;
+			const positiveAmplitudes = dataModel.records.map((r) => r.amplitude).filter((a) => a > 0);
+			const yMinLog = Math.floor(Math.log10(Math.min(...positiveAmplitudes)));
+			const yMaxLog = Math.ceil(Math.log10(Math.max(...positiveAmplitudes)));
+
+			// x takes a reference-frame temperature and draws it on the selected tool's axis.
+			const xScale = (t) => innerLeft + ((Math.min(Math.max(t + offset, xMin), xMax) - xMin) / (xMax - xMin)) * (innerRight - innerLeft);
+			const yScale = (a) => {
+				const clamped = Math.min(Math.max(Math.log10(a), yMinLog), yMaxLog);
+				return innerBottom - ((clamped - yMinLog) / (yMaxLog - yMinLog)) * (innerBottom - innerTop);
+			};
+
+			const gridStroke = "rgba(140, 200, 210, 0.12)";
+			const axisStroke = "rgba(140, 200, 210, 0.35)";
+
+			for (let exponent = yMinLog; exponent <= yMaxLog; exponent += 1) {
+				const y = yScale(10 ** exponent);
+				svgElement("line", { x1: innerLeft, x2: innerRight, y1: y, y2: y, stroke: gridStroke }, plot);
+				const label = svgText("", { x: innerLeft - 10, y: y + 4, "text-anchor": "end" }, plot);
+				if (exponent <= 1) {
+					label.textContent = String(10 ** exponent);
+				} else {
+					label.textContent = "10";
+					svgElement("tspan", { dy: -6, "font-size": 9 }, label).textContent = String(exponent);
+				}
+			}
+			for (let t = xMin; t <= xMax; t += 20) {
+				const x = xScale(t - offset);
+				svgElement("line", { x1: x, x2: x, y1: innerBottom, y2: innerBottom + 5, stroke: axisStroke }, plot);
+				svgText(String(t), { x, y: innerBottom + 20, "text-anchor": "middle" }, plot);
+			}
+			svgElement("line", { x1: innerLeft, x2: innerRight, y1: innerBottom, y2: innerBottom, stroke: axisStroke }, plot);
+			svgText(`Annealing temperature on ${displayName(settings.tool.name)} (°C)`, { x: (innerLeft + innerRight) / 2, y: height - 8, "text-anchor": "middle" }, plot);
+			svgText(`PL amplitude on ${displayName(dataModel.referenceSetup)} (counts/s)`, {
+				x: -(innerTop + innerBottom) / 2,
+				y: 16,
+				"text-anchor": "middle",
+				transform: "rotate(-90)"
+			}, plot);
+
+			const selectionColor = "#ff9142";
+			const noSolutionColor = "#ff4f5e";
+			const showSelection = result && result.referenceAmplitude > 0;
+
+			// Uncertainty bands go underneath the data.
+			if (showSelection && result.referenceRelative > 0) {
+				const low = result.referenceAmplitude * (1 - result.referenceRelative);
+				const high = result.referenceAmplitude * (1 + result.referenceRelative);
+				const yTop = yScale(high);
+				const yBottom = low > 0 ? yScale(low) : innerBottom;
+				svgElement("rect", {
+					x: innerLeft, y: yTop, width: innerRight - innerLeft, height: Math.max(yBottom - yTop, 0),
+					fill: selectionColor, "fill-opacity": 0.1
+				}, plot);
+				for (const solution of result.solutions) {
+					if (!solution.band) {
+						continue;
+					}
+					const xLeft = Number.isFinite(solution.band.low) ? xScale(solution.band.low) : innerLeft;
+					const xRight = Number.isFinite(solution.band.high) ? xScale(solution.band.high) : innerRight;
+					svgElement("rect", {
+						x: xLeft, y: innerTop, width: Math.max(xRight - xLeft, 0), height: innerBottom - innerTop,
+						fill: selectionColor, "fill-opacity": 0.14
+					}, plot);
+				}
+			}
+
+			const curvePoints = dataModel.amplitudeCurve
+				.map((p) => `${xScale(p.temperature).toFixed(1)},${yScale(p.amplitude).toFixed(1)}`)
+				.join(" ");
+			svgElement("polyline", {
+				points: curvePoints,
+				fill: "none",
+				stroke: "#2ed3e6",
+				"stroke-width": 2,
+				"stroke-linejoin": "round"
+			}, plot);
+
+			for (const record of dataModel.records) {
+				if (record.amplitude <= 0) {
+					continue;
+				}
+				const x = xScale(record.temperature);
+				const group = svgElement("g", {}, plot);
+				if (record.uncertainty > 0) {
+					const low = Math.max(record.amplitude - record.uncertainty, 10 ** yMinLog);
+					svgElement("line", {
+						x1: x, x2: x,
+						y1: yScale(low), y2: yScale(record.amplitude + record.uncertainty),
+						stroke: "#9dbdc4", "stroke-width": 1
+					}, group);
+				}
+				svgElement("circle", {
+					cx: x, cy: yScale(record.amplitude), r: 3.5,
+					fill: "#9dbdc4", "fill-opacity": 0.75
+				}, group);
+				const hit = svgElement("circle", { cx: x, cy: yScale(record.amplitude), r: 9, fill: "transparent" }, group);
+				svgElement("title", {}, hit).textContent =
+					`${record.subjectId}\n${formatToolTemperature(record.temperature, settings)} °C on ${displayName(settings.tool.name)}\n` +
+					`${formatNumber(record.amplitude, "amplitude")} ± ${formatNumber(record.uncertainty, "amplitude")} counts/s on ${displayName(dataModel.referenceSetup)}`;
+			}
+
+			if (!showSelection) {
+				return;
+			}
+
+			const temperatures = centralTemperatures(result);
+			const yValue = yScale(result.referenceAmplitude);
+			svgElement("line", {
+				x1: innerLeft, x2: innerRight, y1: yValue, y2: yValue,
+				stroke: temperatures.length ? selectionColor : noSolutionColor,
+				"stroke-width": 1.5, "stroke-dasharray": "4 3"
+			}, plot);
+
+			if (!temperatures.length) {
+				svgText("no temperature reaches this value", {
+					x: innerRight - 6, y: yValue - 8, "text-anchor": "end", class: "selection-label"
+				}, plot);
+				return;
+			}
+
+			const twoSolutions = temperatures.length === 2;
+			temperatures.forEach((temperature, index) => {
+				const x = xScale(temperature);
+				svgElement("line", {
+					x1: x, x2: x, y1: yValue, y2: innerBottom,
+					stroke: selectionColor, "stroke-width": 1.5, "stroke-dasharray": "4 3"
+				}, plot);
+				svgElement("circle", {
+					cx: x, cy: yValue, r: 6,
+					fill: selectionColor, stroke: "#061419", "stroke-width": 2
+				}, plot);
+				// With two solutions, label the left point on its left and the right point on its right.
+				const anchorLeft = twoSolutions && index === 0;
+				svgText(`${formatToolTemperature(temperature, settings)} °C`, {
+					x: anchorLeft ? x - 10 : x + 10,
+					y: yValue - 10,
+					"text-anchor": anchorLeft ? "end" : "start",
+					class: "selection-label"
+				}, plot);
+			});
+		}
+
+		async function fetchPayload() {
 			const requestUrl = new URL(DATA_FILE, window.location.href);
 			requestUrl.searchParams.set("v", String(Date.now()));
 			const response = await fetch(requestUrl.toString(), { cache: "no-store" });
 			if (!response.ok) {
 				throw new Error(`Could not load ${DATA_FILE}: ${response.status} ${response.statusText}`);
 			}
+			return response.json();
+		}
 
-			const payload = await response.json();
+		// Browsers block fetch() for pages opened from disk (file://), so fall back to
+		// the copy of the JSON embedded in this page. Keep it in sync with DATA_FILE.
+		async function loadPayload() {
+			try {
+				return { payload: await fetchPayload(), source: DATA_FILE };
+			} catch (error) {
+				const embedded = document.getElementById("embeddedData");
+				if (!embedded) {
+					throw error;
+				}
+				console.warn(`Falling back to embedded data: ${error.message}`);
+				return { payload: JSON.parse(embedded.textContent), source: "the copy embedded in this page" };
+			}
+		}
+
+		function readTools(payload) {
+			const entries = Object.entries(payload.RTP_tool_offsets_C ?? {})
+				.map(([name, offset]) => ({ name, offset: Number(offset) }))
+				.filter((entry) => Number.isFinite(entry.offset));
+			return entries.length ? entries : [{ name: "Reference", offset: 0 }];
+		}
+
+		function readSetups(payload) {
+			const entries = Object.entries(payload.PL_setups ?? {})
+				.map(([name, setup]) => ({
+					name,
+					factor: Number(setup.factor),
+					uncertainty: Number(setup.uncertainty) || 0
+				}))
+				.filter((entry) => Number.isFinite(entry.factor) && entry.factor > 0);
+			return entries.length ? entries : [{ name: "Reference", factor: 1, uncertainty: 0 }];
+		}
+
+		async function loadModel() {
+			const { payload, source } = await loadPayload();
 			const records = Array.isArray(payload.records) ? payload.records : [];
 			const amplitudeCurve = averageByTemperature(records);
 			if (amplitudeCurve.length < 2) {
@@ -560,40 +1358,79 @@
 			if (!Number.isFinite(factor) || factor <= 0) {
 				throw new Error("Missing or invalid PL_to_emitter_density_conversion_factor.");
 			}
+			const factorUncertainty = Math.abs(Number(payload.PL_to_emitter_density_conversion_factor_uncertainty)) || 0;
+
+			const peakIndex = amplitudes.indexOf(Math.max(...amplitudes));
+			const risingSegments = [];
+			for (let index = 0; index < peakIndex; index += 1) {
+				risingSegments.push([amplitudeCurve[index], amplitudeCurve[index + 1]]);
+			}
+			const fallingSegments = [];
+			for (let index = amplitudeCurve.length - 2; index >= peakIndex; index -= 1) {
+				fallingSegments.push([amplitudeCurve[index], amplitudeCurve[index + 1]]);
+			}
+
+			const tools = readTools(payload);
+			const setups = readSetups(payload);
+			// The curve is recorded on the tool with zero offset and the setup with factor 1.
+			const referenceTool = (tools.find((tool) => tool.offset === 0) ?? tools[0]).name;
+			const referenceSetup = (setups.find((setup) => setup.factor === 1 && !setup.uncertainty) ?? setups[0]).name;
 
 			return {
 				conversionFactor: factor,
+				conversionFactorUncertainty: factorUncertainty,
 				amplitudeCurve,
+				peak: amplitudeCurve[peakIndex],
+				risingSegments,
+				fallingSegments,
+				tools,
+				setups,
+				referenceTool,
+				referenceSetup,
+				records: records
+					.map((record) => ({
+						temperature: Number(record.annealing_temperature_C),
+						amplitude: Number(record.amplitude_counts_per_s),
+						uncertainty: Number(record.amplitude_uncertainty_counts_per_s) || 0,
+						subjectId: record.subject_id ?? ""
+					}))
+					.filter((record) => Number.isFinite(record.temperature) && Number.isFinite(record.amplitude)),
 				recordCount: records.length,
+				source,
 				temperatureRange: {
 					min: Math.min(...temperatures),
 					max: Math.max(...temperatures)
-				},
-				amplitudeRange: {
-					min: Math.min(...amplitudes),
-					max: Math.max(...amplitudes)
-				},
-				densityRange: {
-					min: Math.min(...amplitudes) * factor,
-					max: Math.max(...amplitudes) * factor
 				}
 			};
 		}
 
 		function initialize() {
-			wireInput("temperature");
-			wireInput("amplitude");
-			wireInput("density");
+			for (const kind of KINDS) {
+				wireInput(kind);
+			}
+			toolSelect.addEventListener("change", onSettingsChange);
+			setupSelect.addEventListener("change", onSettingsChange);
 			clearOutputs();
 			setStatus("Loading table data...");
 			loadModel()
 				.then((model) => {
 					dataModel = model;
-					setStatus(`Loaded ${model.recordCount} records. Enter any one value to calculate the other two.`);
+					fillSelect(toolSelect, model.tools, (tool) =>
+						tool.name === model.referenceTool
+							? displayName(tool.name)
+							: `${displayName(tool.name)} (${tool.offset > 0 ? "+" : ""}${tool.offset} °C)`);
+					fillSelect(setupSelect, model.setups, (setup) =>
+						setup.name === model.referenceSetup
+							? displayName(setup.name)
+							: `${displayName(setup.name)} (×${setup.factor} ± ${setup.uncertainty})`);
+					toolSelect.value = model.referenceTool;
+					setupSelect.value = model.referenceSetup;
+					renderPlot(null, currentSettings());
+					setStatus(`Loaded ${model.recordCount} records from ${model.source}. Enter any one value to calculate the others.`);
 				})
 				.catch((error) => {
 					console.error(error);
-					setStatus(error.message, true);
+					setStatus(error.message, "error");
 					hints.temperature.textContent = "Unable to load the JSON table.";
 					hints.amplitude.textContent = "Check that the JSON file is present in the same folder as this page.";
 					hints.density.textContent = "The calculator is waiting for a valid data file.";
