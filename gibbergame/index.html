@@ -2,244 +2,808 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Era Words App</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gibbergame</title>
+<meta name="theme-color" content="#141331">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400..800&family=Nunito:wght@400..800&display=swap">
 <style>
+    :root {
+        --night: #141331;
+        --panel: #1B1A3F;
+        --panel-2: #24224F;
+        --line: #3A3566;
+        --ember: #FF9A3D;
+        --ember-dark: #E97F1E;
+        --glow: #FFD08A;
+        --cream: #F3E9DA;
+        --muted: #BDB3C9;
+        --good: #7FD1A0;
+        --bad: #F08A8A;
+        --radius: 18px;
+        --display: 'Fraunces', Georgia, serif;
+        --text: 'Nunito', 'Trebuchet MS', Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { background: var(--night); }
     body {
-        font-family: Arial, sans-serif;
-        background-color: #f4f4f8;
+        font-family: var(--text);
+        font-size: 18px;
+        background: radial-gradient(ellipse at 50% 115%, #4A2A3A 0%, #261C43 35%, var(--night) 70%) fixed;
+        color: var(--cream);
         text-align: center;
         margin: 0;
-        padding: 20px;
+        padding: 16px 16px 40px;
+        min-height: 100vh;
     }
+    header, main, footer { max-width: 560px; margin: 0 auto; }
 
     #banner {
-        background-color: #4a90e2;
-        color: white;
-        padding: 15px;
-        border-radius: 12px;
-        font-size: 2em;
-        font-weight: bold;
-        margin-bottom: 20px;
-        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        background: var(--panel-2);
+        padding: 18px 16px 14px;
+        border-radius: var(--radius);
+        border: 1px solid var(--line);
+        box-shadow: 0 0 50px rgba(255,154,61,0.18);
+    }
+    #banner h1 {
+        margin: 0;
+        font-family: var(--display);
+        font-weight: 700;
+        font-size: 2.4em;
+        color: var(--glow);
+        animation: flicker 5s ease-in-out infinite alternate;
+    }
+    #banner .sub { color: var(--muted); font-size: 1.1em; margin-top: 2px; }
+    #banner .meta { display: flex; justify-content: space-between; font-size: 0.95em; margin-top: 10px; color: var(--muted); }
+    .progress { height: 6px; background: var(--line); border-radius: 3px; margin-top: 10px; overflow: hidden; }
+    .progress div { height: 100%; background: linear-gradient(90deg, var(--ember-dark), var(--glow)); box-shadow: 0 0 10px var(--ember); }
+
+    @keyframes flicker {
+        0%   { text-shadow: 0 0 14px rgba(255,154,61,0.45); }
+        40%  { text-shadow: 0 0 22px rgba(255,154,61,0.65); }
+        55%  { text-shadow: 0 0 12px rgba(255,154,61,0.35); }
+        100% { text-shadow: 0 0 26px rgba(255,180,90,0.7); }
     }
 
     button {
-        padding: 10px 20px;
-        margin: 10px;
-        font-size: 1em;
+        font-family: var(--text);
+        font-weight: 800;
+        padding: 12px 20px;
+        margin: 6px;
+        font-size: 1.05em;
         cursor: pointer;
         border: none;
-        border-radius: 8px;
-        background-color: #4a90e2;
-        color: white;
-        transition: background-color 0.2s ease;
-        box-shadow: 0 3px 6px rgba(0,0,0,0.15);
+        border-radius: 12px;
+        background: var(--ember);
+        color: var(--panel);
+        transition: background-color 0.2s ease, box-shadow 0.2s ease;
+        box-shadow: 0 0 18px rgba(255,154,61,0.35);
     }
-    button:hover {
-        background-color: #357ABD;
-    }
+    button:hover { background: var(--glow); box-shadow: 0 0 26px rgba(255,180,90,0.55); }
+    button:disabled { opacity: 0.35; cursor: not-allowed; box-shadow: none; }
+    button.secondary { background: transparent; color: var(--glow); box-shadow: inset 0 0 0 2px var(--line); }
+    button.secondary:hover { box-shadow: inset 0 0 0 2px var(--ember); background: rgba(255,154,61,0.08); }
+    button.good { background: var(--good); color: #10261A; box-shadow: 0 0 16px rgba(127,209,160,0.3); }
+    button.bad { background: var(--bad); color: #2E1010; box-shadow: 0 0 16px rgba(240,138,138,0.3); }
+    button.link { background: none; box-shadow: none; color: var(--muted); text-decoration: underline; padding: 4px 8px; font-weight: 600; }
+    button.link:hover { color: var(--glow); }
+    button.wide { display: block; width: calc(100% - 12px); font-size: 1.3em; padding: 16px; }
 
-    #words {
-        margin: 20px auto;
-        max-width: 500px;
-        display: flex;
-        flex-direction: column;
-        gap: 12px;
+    .panel {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 18px;
+        margin: 14px 0;
     }
+    .panel h2 { margin: 0 0 10px; font-family: var(--display); font-weight: 700; font-size: 1.6em; color: var(--glow); }
+    .panel p { line-height: 1.5; }
+    .small { font-size: 0.92em; color: var(--muted); }
+    .small b { color: var(--cream); }
+    .left { text-align: left; }
 
     .word-card {
-        background-color: white;
-        padding: 12px;
-        border-radius: 10px;
-        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-        font-size: 1.2em;
+        background: var(--panel-2);
+        padding: 16px 18px;
+        margin: 10px 0;
+        border-radius: 14px;
+        font-size: 1.5em;
+        font-weight: 800;
         text-align: left;
         display: flex;
         justify-content: space-between;
         align-items: center;
+        gap: 10px;
+        cursor: pointer;
+        border: 2px solid transparent;
+        transition: border-color 0.2s, box-shadow 0.2s;
+        animation: rise 0.4s ease both;
     }
-    .word-card span {
-        font-weight: bold;
-        color: #555;
+    .word-card:nth-child(3) { animation-delay: 0.06s; }
+    .word-card:nth-child(4) { animation-delay: 0.12s; }
+    .word-card:nth-child(5) { animation-delay: 0.18s; }
+    .word-card:nth-child(6) { animation-delay: 0.24s; }
+    .word-card:nth-child(7) { animation-delay: 0.30s; }
+    .word-card:hover { border-color: var(--ember); box-shadow: 0 0 22px rgba(255,154,61,0.3); }
+    .word-card .cat { font-weight: 600; color: var(--muted); font-size: 0.6em; }
+    @keyframes rise { from { opacity: 0; transform: translateY(10px); } }
+
+    .big { font-family: var(--display); font-size: 2.8em; font-weight: 700; margin: 10px 0; color: var(--glow); text-shadow: 0 0 24px rgba(255,154,61,0.5); }
+
+    /* Enlighten tokens as embers */
+    .tokens { display: flex; gap: 16px; justify-content: center; padding: 14px 0 8px; }
+    .ember { width: 30px; height: 30px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, var(--glow), var(--ember) 55%, var(--ember-dark)); box-shadow: 0 0 18px var(--ember), 0 0 40px rgba(255,154,61,0.35); animation: glow 2.6s ease-in-out infinite alternate; }
+    .ember:nth-child(2) { animation-delay: -0.7s; }
+    .ember:nth-child(3) { animation-delay: -1.4s; }
+    .ember:nth-child(4) { animation-delay: -2.1s; }
+    .ember:nth-child(5) { animation-delay: -0.3s; }
+    .ember.out { background: var(--line); box-shadow: none; animation: none; }
+    .ember.burnout { animation: burnout 1.2s ease-out both; }
+    @keyframes glow { to { box-shadow: 0 0 24px var(--ember), 0 0 54px rgba(255,154,61,0.5); } }
+    @keyframes burnout {
+        0%   { background: var(--glow); box-shadow: 0 0 30px var(--glow), 0 0 60px var(--ember); transform: scale(1.15); }
+        50%  { background: #8A4A3A; box-shadow: 0 0 10px #8A4A3A; transform: scale(0.9); }
+        100% { background: var(--line); box-shadow: none; transform: scale(1); }
+    }
+    .hint-cost { color: var(--ember); letter-spacing: 2px; }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 12px 0; }
+    .chip { background: var(--panel-2); border-radius: 999px; padding: 8px 14px; border: 1px solid var(--line); box-shadow: none; color: var(--cream); margin: 0; font-size: 1.05em; font-weight: 700; }
+    button.chip:hover { background: var(--panel-2); border-color: var(--ember); box-shadow: none; }
+    .chip.fixed { background: var(--ember); color: var(--panel); border-color: var(--ember); cursor: default; }
+
+    .civ { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+    .civ button { margin: 0; padding: 10px 2px; background: var(--panel-2); color: var(--cream); box-shadow: none; display: flex; flex-direction: column; align-items: center; font-weight: 600; }
+    .civ button:hover { background: var(--line); box-shadow: none; }
+    .civ .n { font-family: var(--display); font-size: 1.6em; font-weight: 700; color: var(--glow); }
+    .civ .f { font-size: 0.72em; color: var(--muted); }
+
+    .hints { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .hints button { margin: 0; padding: 10px 4px; font-size: 0.95em; }
+    ul.small { padding-left: 20px; }
+
+    .log { list-style: none; padding: 0; margin: 0; text-align: left; }
+    .log li { padding: 8px 0; border-bottom: 1px solid var(--line); }
+
+    label { display: block; font-weight: 700; margin: 14px 0 6px; text-align: left; color: var(--cream); }
+    textarea, select { width: 100%; font: inherit; padding: 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel-2); color: var(--cream); }
+    textarea::placeholder { color: #8C84A0; }
+    .radio { display: flex; flex-direction: column; gap: 8px; text-align: left; }
+    .radio label { font-weight: 600; margin: 0; color: var(--muted); }
+    input[type=radio] { accent-color: var(--ember); }
+
+    details { text-align: left; }
+    details summary { cursor: pointer; font-weight: 800; color: var(--glow); }
+    .forge .chip { font-family: var(--display); font-size: 1.3em; color: var(--glow); }
+
+    #toast {
+        position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+        background: var(--panel-2); color: var(--cream); border: 1px solid var(--ember);
+        padding: 12px 18px; border-radius: 12px; box-shadow: 0 0 24px rgba(255,154,61,0.35);
+        opacity: 0; transition: opacity 0.3s; pointer-events: none; z-index: 20;
+    }
+    #toast.show { opacity: 1; }
+    .overlay {
+        position: fixed; inset: 0; background: rgba(10,9,30,0.8);
+        display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 10;
+    }
+    .overlay .panel { max-width: 520px; width: 100%; box-shadow: 0 0 60px rgba(255,154,61,0.25); }
+
+    @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { animation: none !important; transition: none !important; }
     }
 </style>
 </head>
 <body>
 
-<div id="banner">Era #1</div>
-
-<div>
-    <button id="prevBtn">Previous Era</button>
-    <button id="nextBtn">Next Era</button>
-</div>
-
-<div id="words"></div>
-
-<button id="refreshBtn">Refresh Words</button>
+<header id="banner"></header>
+<main id="main"></main>
+<footer id="footer"></footer>
+<div id="overlay"></div>
+<div id="toast"></div>
 
 <script>
-    // Data: Each era has five categories
-    const fullEras = {
-        1: {
-            everyday: ["stone", "fire", "wood", "water", "seed", "leaf", "mud", "fish", "bone", "shell", "earth","light"],
-            communal: ["home", "camp", "gather", "meal", "song", "dance", "help", "family", "friend", "child"],
-            military: ["club", "net", "trap", "watch", "run", "hide", "bow", "signal", "defend", "fight"],
-            science: ["sky", "rain", "sun", "star", "tree", "wind", "cloud", "moon", "earth", "bird"],
-            wonders: ["spiral", "echo", "glow", "dragon", "monument"]
-            },
-        2: {
-            everyday: ["bread", "horse", "clothes", "axe", "cloak", "coin", "barn", "forge", "well", "rope", "wheel", "cow", "sheep", "pig", "chicken", "apple", "pear", "grape","shark","banana"],
-            communal: ["village", "market", "feast", "priest", "chess", "harvest", "tavern", "letter", "banner", "field", "ship", "scale"],
-            military: ["sword", "shield", "armor", "siege", "soldier", "castle", "cigarette", "spy", "flag", "battle"],
-            science: ["herb", "plow", "calendar", "star", "map", "windmill", "medicine", "bell", "disease", "painting", "sculpting"],
-            wonders: ["troll", "labyrinth", "prophet", "spirit", "golem", "paradise", "judge", "apocalypse"]
-            },
-        3: {
-            everyday: [
-                "whiskey", "cactus", "refrigerator", "canned food", "weaving machine", 
-                "bus", "pocket watch", "typewriter", "umbrella", "sewing machine"
-            ],
-            communal: [
-                "lecture", "tax", "coup d'etat", "parliament", "guild", 
-                "industrialization", "philanthropy", "newspaper", "strikes", "inheritance"
-            ],
-            military: [
-                "poison", "mine", "arc de triomphe", "hero", "slavery",
-                "guerilla warfare", "ambush", "vassal", "blockade", "assassination"
-            ],
-            science: [
-                "pi", "theory of evolution", "philosophy", "electricity", "photography", 
-                "geology", "thermometer", "chemistry", "vaccine", "geocentrism"
-            ],
-            wonders: [
-                "arc de triomphe", "magic", "zeppelin", "clocktower", 
-                "time machine", "conservationism", "treaty", "divine right", "panorama"
-            ]
-            },
-        4: {
-            everyday: [
-                "smartphone", "stock market", "electric car", "3D printing", "freeze drying",
-                "fiber optics", "augmented reality", "renewable energy", "biometrics", "cryptocurrency"
-            ],
-            communal: [
-                "world peace", "revolution", "globalization", "surveillance","censorship",
-                "appraisal", "urbanization", "protest", "inequality", "cybersecurity"
-            ],
-            military: [
-                "autonomous drone", "cyberwarfare", "bio-weapon", "satellite", "sabotage",
-                "hacktivism", "sanctions", "EMP", "proxy war",  
-            ],
-            science: [
-                "quantum computing", "gene editing", "nanotechnology", "artificial intelligence", "climate change",
-                "synthetic biology", "space colonization", "neuroscience", "bioprinting", "fusion energy"
-            ],
-            wonders: [
-                "world heritage", "eternal hell", "singularity", "terraforming", "megacity",
-                "time capsule", "virtual reality", "black hole", "alien artifact", "mind upload"
-            ]
-            },
-        5: {
-            everyday: [
-                "quantum physics",
-                "nanobot",
-                "designer baby",
-                "biofabrication",
-                "turing test"
-            ],
-            communal: [
-                "sovereignty",
-                "liberation",
-                "international law",
-                "transhumanism",
-                "post-scarcity"
-            ],
-            military: [
-                "dyson sphere",
-                "supernova",
-                "black hole",
-                "neural network",
-            ],
-            science: [
-                "lagrange point",
-                "elementary particle",
-                "parallel universe",
-                "heat death of the universe",
-                "dark matter"
-            ],
-            wonders: [
-                "terraforming",
-                "singularity",
-                "time dilation",
-                "The Matrix"
-            ]
-            }
+// ---------------------------------------------------------------------------
+// Word lists. Each era has five categories. Within an era, words get harder
+// from everyday -> wonders; across eras they move from concrete to abstract.
+// Wonders = myths, marvels and mysteries of the age (worth 3 points).
+// ---------------------------------------------------------------------------
+const ERAS = {
+    1: {
+        name: "Stone Age",
+        words: {
+            everyday: ["stone", "fire", "wood", "water", "seed", "leaf", "mud", "fish", "bone", "shell",
+                "fur", "berry", "nut", "egg", "honey", "meat", "root", "basket", "cave", "feather",
+                "flint", "clay pot", "knife", "needle", "bowl", "salt", "mushroom", "smoke", "ash",
+                "tooth", "hut", "rope"],
+            communal: ["home", "camp", "gather", "meal", "song", "dance", "help", "family", "friend", "child",
+                "elder", "tribe", "story", "share", "gift", "mother", "father", "baby", "chief", "stranger",
+                "funeral", "name", "trade", "teach", "laugh", "love", "play", "drum", "hug", "kiss"],
+            military: ["club", "net", "trap", "watch", "run", "hide", "bow", "signal", "defend", "fight",
+                "spear", "sling", "hunt", "ambush", "enemy", "scout", "war paint", "raid", "chase",
+                "warrior", "war cry", "wound", "torch", "thorn fence", "footprint", "throw"],
+            science: ["sky", "rain", "sun", "star", "tree", "wind", "cloud", "moon", "earth", "bird",
+                "river", "mountain", "snow", "thunder", "lightning", "rainbow", "ocean", "flower", "grass",
+                "wolf", "bear", "shadow", "volcano", "ant", "snake", "spider", "frog", "ice", "season", "island"],
+            wonders: ["spiral", "echo", "glow", "dragon", "monument", "cave painting", "standing stones",
+                "giant", "ghost", "spirit", "dream", "eclipse", "shooting star", "northern lights", "mammoth",
+                "totem", "shaman", "reflection", "fossil", "afterlife", "sun god", "sacred tree"]
+        }
+    },
+    2: {
+        name: "Antiquity & Middle Ages",
+        words: {
+            everyday: ["bread", "horse", "clothes", "axe", "cloak", "coin", "barn", "forge", "well", "wheel",
+                "cow", "sheep", "pig", "chicken", "apple", "pear", "grape", "wine", "cheese", "candle",
+                "cart", "ship", "comb", "shoe", "ring", "key", "ladder", "bucket", "bed", "hammer",
+                "broom", "beer", "olive", "onion", "donkey", "goat", "wool", "spoon", "scales"],
+            communal: ["village", "market", "feast", "priest", "chess", "harvest", "tavern", "letter", "king", "queen",
+                "temple", "wedding", "school", "law", "tax", "servant", "festival", "pilgrimage", "gossip", "oath",
+                "debt", "theatre", "monastery", "guild", "farmer", "merchant", "beggar", "crown", "jester",
+                "judge", "vassal", "painting", "philosophy"],
+            military: ["sword", "shield", "armor", "siege", "soldier", "castle", "spy", "flag", "battle", "knight",
+                "catapult", "city wall", "gate", "moat", "helmet", "chariot", "archer", "army", "prisoner",
+                "watchtower", "war elephant", "battering ram", "ransom", "mercenary", "crossbow", "duel",
+                "truce", "retreat", "conquer"],
+            science: ["herb", "plow", "calendar", "map", "windmill", "medicine", "bell", "plague", "compass", "abacus",
+                "writing", "alphabet", "book", "mirror", "glass", "aqueduct", "sundial", "alchemy", "geometry",
+                "pulley", "lever", "scroll", "ink", "brick", "bridge", "pi", "geocentrism", "hourglass", "numbers"],
+            wonders: ["troll", "labyrinth", "prophet", "golem", "paradise", "apocalypse", "angel", "unicorn",
+                "pyramid", "oracle", "curse", "holy grail", "philosopher's stone", "sea monster", "witch",
+                "mermaid", "colosseum", "great wall", "cathedral", "phoenix", "werewolf", "miracle", "relic", "centaur"]
+        }
+    },
+    3: {
+        name: "Age of Industry",
+        words: {
+            everyday: ["whiskey", "umbrella", "pocket watch", "typewriter", "sewing machine", "canned food", "bicycle",
+                "train", "matchstick", "gas lamp", "top hat", "corset", "tea", "coffee", "chocolate", "tobacco pipe",
+                "potato", "spectacles", "toothbrush", "fork", "soap", "postage stamp", "wallpaper", "raincoat",
+                "violin", "piano", "cigarette", "sofa", "rocking chair", "ice cream", "gramophone"],
+            communal: ["lecture", "coup d'etat", "parliament", "industrialization", "philanthropy", "newspaper", "strike",
+                "inheritance", "factory", "museum", "opera", "novel", "election", "democracy", "nation", "colony",
+                "emigration", "police", "prison", "bank", "orphanage", "trade union", "circus", "fashion",
+                "ball", "orchestra", "abolition", "diary", "public library"],
+            military: ["poison", "mine", "guerilla warfare", "blockade", "assassination", "cannon", "musket", "pistol",
+                "gunpowder", "warship", "navy", "uniform", "medal", "barricade", "conscription", "mutiny", "pirate",
+                "bayonet", "fortress", "dynamite", "spyglass", "treaty", "cavalry charge", "secret code"],
+            science: ["theory of evolution", "electricity", "photography", "geology", "thermometer", "chemistry", "vaccine",
+                "telescope", "microscope", "gravity", "steam engine", "telegraph", "light bulb", "battery", "magnet",
+                "anatomy", "oxygen", "germ", "anaesthesia", "printing press", "periodic table", "X-ray", "barometer",
+                "loom", "dinosaur", "encyclopedia", "telephone"],
+            wonders: ["stage magician", "zeppelin", "clocktower", "time machine", "panorama", "arc de triomphe",
+                "Eiffel Tower", "hot-air balloon", "Frankenstein's monster", "vampire", "séance", "Atlantis",
+                "El Dorado", "Statue of Liberty", "automaton", "world's fair", "mummy", "perpetual motion machine",
+                "ghost ship", "haunted house", "Taj Mahal", "Suez Canal", "lighthouse"]
+        }
+    },
+    4: {
+        name: "Modern World",
+        words: {
+            everyday: ["smartphone", "electric car", "refrigerator", "television", "microwave", "vacuum cleaner",
+                "washing machine", "plastic bag", "jeans", "sneakers", "pizza", "hamburger", "chewing gum",
+                "credit card", "headphones", "video game", "selfie", "email", "password", "airplane", "elevator",
+                "supermarket", "frozen food", "contact lenses", "instant noodles", "remote control", "alarm clock",
+                "sunglasses", "escalator", "toaster", "laptop"],
+            communal: ["world peace", "revolution", "globalization", "surveillance", "censorship", "urbanization",
+                "protest", "inequality", "stock market", "cryptocurrency", "social media", "fake news", "tourism",
+                "vacation", "pension", "feminism", "human rights", "welfare state", "traffic jam", "unemployment",
+                "advertising", "online dating", "celebrity", "pop music", "cinema", "Olympic Games", "recycling",
+                "vegetarian", "therapy", "boycott"],
+            military: ["drone", "cyber attack", "bio-weapon", "satellite", "sabotage", "sanctions", "proxy war",
+                "hacktivism", "tank", "nuclear bomb", "submarine", "fighter jet", "helicopter", "missile", "trench",
+                "gas mask", "radar", "parachute", "cold war", "propaganda", "terrorism", "peacekeeper", "camouflage",
+                "hostage", "refugee", "cybersecurity", "bunker"],
+            science: ["gene editing", "artificial intelligence", "climate change", "DNA", "antibiotics", "internet",
+                "computer", "rocket", "moon landing", "nuclear power", "laser", "solar panel", "3D printing", "plastic",
+                "theory of relativity", "MRI scan", "organ transplant", "robot", "insulin", "wind turbine", "GPS",
+                "space station", "neural network", "test-tube baby"],
+            wonders: ["black hole", "megacity", "time capsule", "virtual reality", "UFO", "crop circle",
+                "Bermuda Triangle", "Loch Ness monster", "Bigfoot", "Titanic", "skyscraper", "superhero", "zombie",
+                "hypnosis", "Mount Rushmore", "conspiracy theory", "world record", "Great Pacific garbage patch",
+                "world heritage site", "Area 51"]
+        }
+    },
+    5: {
+        name: "The Future",
+        words: {
+            everyday: ["robot butler", "smart glasses", "lab-grown meat", "flying car", "hoverboard", "self-driving car",
+                "food printer", "hologram call", "delivery drone", "smart home", "jetpack", "robot pet",
+                "vertical farm", "insect burger", "space suit", "sleep pod", "AI assistant", "smart contact lenses",
+                "self-cleaning clothes", "meal pill", "translator earbuds", "robot chef", "smart tattoo"],
+            communal: ["designer baby", "robot rights", "space tourism", "climate refugee", "four-day work week",
+                "world government", "virtual concert", "AI partner", "social credit score", "universal basic income",
+                "metaverse", "robot workers", "transhumanism", "Mars citizenship", "cloned pet", "space law",
+                "global language", "AI judge", "post-scarcity"],
+            military: ["killer robot", "laser gun", "drone swarm", "space battle", "force field", "mech suit",
+                "cyborg soldier", "invisibility cloak", "deepfake", "death ray", "space fleet", "mind control",
+                "sonic weapon", "super soldier", "orbital weapon", "AI general", "asteroid strike", "clone army"],
+            science: ["dark matter", "quantum computer", "fusion reactor", "nanobot", "brain implant", "cloning",
+                "space elevator", "Mars colony", "asteroid mining", "cryosleep", "mind reading", "weather control",
+                "de-extinction", "exoplanet", "antimatter", "lab-grown organ", "bionic arm", "brain-to-brain chat",
+                "artificial sun"],
+            wonders: ["terraforming", "singularity", "time travel", "simulation", "dyson sphere", "supernova",
+                "parallel universe", "wormhole", "teleporter", "immortality", "mind upload", "alien contact",
+                "generation ship", "warp drive", "robot uprising", "galactic empire", "end of the universe",
+                "digital afterlife"]
+        }
+    }
+};
+
+const CATS = ["everyday", "communal", "military", "science", "wonders"];
+const CAT = {
+    everyday: { label: "Everyday objects", short: "Everyday", icon: "🏺" },
+    communal: { label: "Communal concepts", short: "Communal", icon: "🤝" },
+    military: { label: "Military ideas", short: "Military", icon: "⚔️" },
+    science:  { label: "Science", short: "Science", icon: "🔭" },
+    wonders:  { label: "Wonders", short: "Wonders", icon: "✨" }
+};
+
+// Rounds per generation, and Enlighten tokens added at the start of each round.
+const LENGTHS = {
+    short: { label: "Short: 8 rounds, about an hour", rounds: [2, 2, 2, 1, 1] },
+    full:  { label: "Full: 15 rounds, 2 to 3 hours", rounds: [4, 5, 3, 2, 1] }
+};
+const TOKEN_GAIN = [5, 4, 3, 2, 1];
+const MAX_TOKENS = 5;
+
+const HINTS = [
+    { id: "ancestor", name: "Ancestor", cost: 1, desc: "Mentor points at one of the first words (Generation 0)." },
+    { id: "telepathy", name: "Telepathy", cost: 2, desc: "Mentor writes down the real meaning of their support word." },
+    { id: "inspiration", name: "Inspiration", cost: 3, desc: "Mentor coins one extra new word to help explain." }
+];
+
+// Generation 0: the first words. The first four are always included.
+const GEN0_FIXED = ["yes", "no", "I", "know"];
+const GEN0_POOL = ["you", "we", "this", "that", "good", "bad", "big", "small", "many", "one", "two",
+    "eat", "drink", "sleep", "go", "come", "see", "hear", "speak", "give", "take", "want", "make",
+    "hand", "eye", "mouth", "head", "person", "animal", "day", "night", "here", "there", "hot", "cold",
+    "happy", "sad", "afraid", "strong", "new", "old", "up", "down", "with", "have", "same", "more", "die", "live"];
+const GEN0_SIZE = 18;
+
+// Sound palettes for the word forge: one per game keeps the language consistent.
+const PALETTES = [
+    { name: "Soft & round", onset: ["m", "n", "l", "s", "v", "w", "h", "y", ""], vowel: ["a", "e", "i", "o", "u", "oo"], coda: ["", "", "", "n", "l", "s"] },
+    { name: "Rough & rocky", onset: ["k", "g", "r", "t", "d", "z", "kr", "gr", "dr", ""], vowel: ["a", "o", "u"], coda: ["", "k", "r", "g", "z"] },
+    { name: "Bright & clicky", onset: ["p", "t", "k", "b", "d", "m", "n", "ts"], vowel: ["i", "e", "a"], coda: ["", "", "n", "m", "t"] },
+    { name: "Flowing & airy", onset: ["r", "l", "n", "th", "s", "m", "f", "sh", ""], vowel: ["a", "e", "o", "ai", "ei", "ia"], coda: ["", "", "", "r", "l"] }
+];
+
+const TITLES = [
+    [0,   "Scattered band"],
+    [0.5, "Village by the river"],
+    [1.0, "Walled city"],
+    [1.5, "Kingdom of scribes"],
+    [2.0, "Star-faring civilisation"]
+];
+
+// ---------------------------------------------------------------------------
+// Helpers
+// ---------------------------------------------------------------------------
+const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+function shuffle(arr) {
+    for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+}
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+function forgeWord(p) {
+    const syl = pick([1, 2, 2, 2, 3, 3]);
+    let w = "";
+    for (let i = 0; i < syl; i++) {
+        w += pick(p.onset) + pick(p.vowel);
+        if (i === syl - 1 || Math.random() < 0.2) w += pick(p.coda);
+    }
+    return w;
+}
+
+function score(civ) {
+    const n = c => civ[c].n;
+    const W = n("wonders");
+    const basic = ["everyday", "communal", "military", "science"];
+    const base = basic.reduce((a, c) => a + n(c), 0) + 3 * W;
+    // Sets of one of each basic kind; wonders fill any gap.
+    let sets = 0;
+    while (basic.reduce((a, c) => a + Math.max(0, sets + 1 - n(c)), 0) <= W) sets++;
+    return { base, sets, total: base + 4 * sets };
+}
+function titleFor(total, rounds) {
+    const ratio = total / rounds;
+    let t = TITLES[0][1];
+    for (const [min, name] of TITLES) if (ratio >= min) t = name;
+    return t;
+}
+const totalRounds = () => LENGTHS[S.length].rounds.reduce((a, b) => a + b, 0);
+const roundsDone = () => LENGTHS[S.length].rounds.slice(0, S.gen - 1).reduce((a, b) => a + b, 0) + S.round - 1;
+const mentorName = () => S.players.length ? S.players[S.mentor % S.players.length] : null;
+
+// ---------------------------------------------------------------------------
+// State (saved in localStorage so a refresh never loses the game)
+// ---------------------------------------------------------------------------
+const KEY = "gibbergame.v1";
+let S = null;
+try { S = JSON.parse(localStorage.getItem(KEY)); } catch (e) { S = null; }
+let undoStack = [];
+let ui = { ancestor: false, peek: false, forge: [], prevTokens: null };
+
+function save() { localStorage.setItem(KEY, JSON.stringify(S)); }
+function act(fn) {
+    undoStack.push(JSON.stringify(S));
+    if (undoStack.length > 40) undoStack.shift();
+    fn();
+    save();
+    render();
+}
+function toast(msg) {
+    const t = document.getElementById("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(toast.timer);
+    toast.timer = setTimeout(() => t.classList.remove("show"), 2500);
+}
+
+function newGame(players, length, palette) {
+    S = {
+        phase: "gen0", players, length, palette,
+        mentor: 0, gen: 1, round: 1, tokens: 0,
+        card: null, choice: null, hints: {}, redraws: 1, result: null,
+        civ: Object.fromEntries(CATS.map(c => [c, { n: 0, used: 0 }])),
+        log: [], decks: {},
+        gen0: [...GEN0_FIXED, ...shuffle([...GEN0_POOL]).slice(0, GEN0_SIZE - GEN0_FIXED.length)]
     };
+    ui.forge = [];
+}
 
-    const categories = ["everyday", "communal", "military", "science", "wonders"];
-    const categoryLabels = {
-        everyday: "Everyday objects",
-        communal: "Communal concepts",
-        military: "Military ideas",
-        science: "Science",
-        wonders: "Wonders"
-    };
-
-    // Decks for true draw
-    let decks = {};
-    for (let era = 1; era <= 5; era++) {
-        decks[era] = {};
-        categories.forEach(cat => {
-            decks[era][cat] = [...fullEras[era][cat]];
-        });
-    }
-
-    let currentEra = 1;
-
-    function updateBanner() {
-        document.getElementById("banner").textContent = `Era #${currentEra}`;
-    }
-
-    function drawWords() {
-        let drawnWords = [];
-        categories.forEach(cat => {
-            let deck = decks[currentEra][cat];
-            if (deck.length === 0) {
-                deck = [...fullEras[currentEra][cat]]; // reset category deck
-            }
-            deck.sort(() => Math.random() - 0.5);
-            drawnWords.push({ category: cat, word: deck.shift() });
-            decks[currentEra][cat] = deck;
-        });
-        return drawnWords;
-    }
-
-    function displayWords() {
-        const wordsDiv = document.getElementById("words");
-        wordsDiv.innerHTML = "";
-        drawWords().forEach(item => {
-            const card = document.createElement("div");
-            card.className = "word-card";
-            card.innerHTML = `<span>${categoryLabels[item.category]}:</span> ${item.word}`;
-            wordsDiv.appendChild(card);
-        });
-    }
-
-    document.getElementById("prevBtn").addEventListener("click", () => {
-        currentEra = currentEra === 1 ? 5 : currentEra - 1;
-        updateBanner();
-        displayWords();
+function drawCard() {
+    S.decks[S.gen] = S.decks[S.gen] || {};
+    return CATS.map(cat => {
+        let deck = S.decks[S.gen][cat];
+        if (!deck || deck.length === 0) deck = shuffle([...ERAS[S.gen].words[cat]]);
+        const word = deck.pop();
+        S.decks[S.gen][cat] = deck;
+        return { cat, word };
     });
+}
 
-    document.getElementById("nextBtn").addEventListener("click", () => {
-        currentEra = currentEra === 5 ? 1 : currentEra + 1;
-        updateBanner();
-        displayWords();
-    });
+function startRound() {
+    S.tokens = Math.min(MAX_TOKENS, S.tokens + TOKEN_GAIN[S.gen - 1]);
+    S.card = null; S.choice = null; S.hints = {}; S.result = null;
+    S.phase = "covered";
+}
 
-    document.getElementById("refreshBtn").addEventListener("click", displayWords);
+function finish(success) {
+    const item = S.card[S.choice];
+    if (success) S.civ[item.cat].n++;
+    S.log.push({ gen: S.gen, word: item.word, cat: item.cat, success, mentor: mentorName() });
+    S.result = { success };
+    S.phase = "result";
+}
 
-    updateBanner();
-    displayWords();
+// ---------------------------------------------------------------------------
+// Actions (buttons carry data-action="name")
+// ---------------------------------------------------------------------------
+const actions = {
+    start() {
+        const players = document.getElementById("players").value.split(/[\n,]/).map(s => s.trim()).filter(Boolean);
+        const length = document.querySelector("input[name=length]:checked").value;
+        const palette = Number(document.getElementById("palette").value);
+        act(() => newGame(players, length, palette));
+    },
+    swapGen0(d) {
+        act(() => {
+            const free = GEN0_POOL.filter(w => !S.gen0.includes(w));
+            S.gen0[Number(d.i)] = pick(free);
+        });
+    },
+    beginGen1() { act(startRound); },
+    reveal() { act(() => { if (!S.card) S.card = drawCard(); S.phase = "choosing"; }); },
+    hide() { act(() => { S.phase = "covered"; }); },
+    redraw() { act(() => { if (S.redraws > 0) { S.redraws--; S.card = drawCard(); } }); },
+    choose(d) { act(() => { S.choice = Number(d.i); S.phase = "enlighten"; }); },
+    peek() {
+        ui.peek = true; render();
+        clearTimeout(actions.peek.timer);
+        actions.peek.timer = setTimeout(() => { ui.peek = false; render(); }, 3000);
+    },
+    right() { act(() => { S.tokens--; finish(true); }); },
+    wrong() {
+        act(() => {
+            S.tokens--;
+            if (S.tokens <= 0) { S.tokens = 0; finish(false); }
+        });
+    },
+    giveUp() { if (confirm("Give up on this word? No development tokens are earned.")) act(() => finish(false)); },
+    hint(d) {
+        const h = HINTS.find(x => x.id === d.id);
+        if (S.hints[h.id] || S.tokens <= h.cost) return;
+        act(() => { S.tokens -= h.cost; S.hints[h.id] = true; });
+        if (h.id === "ancestor") { ui.ancestor = true; render(); }
+    },
+    next() {
+        act(() => {
+            S.mentor++;
+            S.round++;
+            if (S.round > LENGTHS[S.length].rounds[S.gen - 1]) { S.gen++; S.round = 1; }
+            if (S.gen > 5) { S.gen = 5; S.round = LENGTHS[S.length].rounds[4] + 1; S.phase = "end"; }
+            else startRound();
+        });
+    },
+    bonus(d) {
+        const c = S.civ[d.cat];
+        const need = d.cat === "wonders" ? 1 : 2;
+        if (c.n - c.used < need) {
+            toast(`A bonus word needs ${need === 1 ? "1 unused Wonder" : "2 unused tokens of one kind"}.`);
+            return;
+        }
+        if (!confirm(`Spend ${need} ${CAT[d.cat].short} token${need > 1 ? "s" : ""} on a bonus word? They still count for points.`)) return;
+        act(() => { c.used += need; });
+        toast("Bonus! The Mentor coins one new word for the dictionary.");
+    },
+    showAncestor() { ui.ancestor = true; render(); },
+    closeOverlay() { ui.ancestor = false; render(); },
+    forge() { ui.forge = Array.from({ length: 6 }, () => forgeWord(PALETTES[S ? S.palette : 0])); render(); },
+    undo() {
+        if (!undoStack.length) return;
+        S = JSON.parse(undoStack.pop());
+        save(); render();
+    },
+    newGame() {
+        if (S && S.phase !== "setup" && S.phase !== "end" && !confirm("Abandon this game and start a new one?")) return;
+        undoStack = [];
+        S = null;
+        localStorage.removeItem(KEY);
+        render();
+    }
+};
+
+document.addEventListener("click", e => {
+    const el = e.target.closest("[data-action]");
+    if (el && actions[el.dataset.action]) actions[el.dataset.action](el.dataset);
+});
+
+// ---------------------------------------------------------------------------
+// Rendering
+// ---------------------------------------------------------------------------
+function renderBanner() {
+    const b = document.getElementById("banner");
+    if (!S) {
+        b.innerHTML = `<h1>Gibbergame</h1><div class="sub">Invent a language. Grow a civilisation.</div>`;
+        return;
+    }
+    if (S.phase === "gen0") {
+        b.innerHTML = `<h1>Generation 0</h1><div class="sub">The first words</div>`;
+        return;
+    }
+    if (S.phase === "end") {
+        b.innerHTML = `<h1>History is written</h1><div class="sub">Your civilisation's story</div>`;
+        return;
+    }
+    const rounds = LENGTHS[S.length].rounds[S.gen - 1];
+    const pct = Math.round(100 * roundsDone() / totalRounds());
+    const m = mentorName();
+    b.innerHTML = `
+        <h1>Generation ${S.gen}</h1>
+        <div class="sub">${esc(ERAS[S.gen].name)}</div>
+        <div class="meta"><span>Round ${S.round} of ${rounds}</span><span>${m ? "Mentor: " + esc(m) : "Mentor: pass to the left"}</span></div>
+        <div class="progress"><div style="width:${pct}%"></div></div>`;
+}
+
+// Embers: lit tokens glow; ones spent since the last render burn out.
+function tokenPips() {
+    const prev = ui.prevTokens == null ? S.tokens : ui.prevTokens;
+    let html = "";
+    for (let i = 0; i < MAX_TOKENS; i++) {
+        const cls = i < S.tokens ? "ember" : (i < prev ? "ember out burnout" : "ember out");
+        html += `<span class="${cls}"></span>`;
+    }
+    return html;
+}
+
+function renderSetup() {
+    const opts = PALETTES.map((p, i) =>
+        `<option value="${i}">${esc(p.name)}: ${[1, 2, 3].map(() => forgeWord(p)).join(", ")}…</option>`).join("");
+    return `
+    <div class="panel left">
+        <h2>New game</h2>
+        <label for="players">Players in seating order (optional)</label>
+        <textarea id="players" rows="3" placeholder="Anna, Bo, Cleo, Dev"></textarea>
+        <div class="small">With names, the app shows whose turn it is to be Mentor. Without names, just pass the phone to the left.</div>
+        <label>Game length</label>
+        <div class="radio">
+            ${Object.entries(LENGTHS).map(([k, v], i) =>
+                `<label><input type="radio" name="length" value="${k}" ${i === 0 ? "checked" : ""}> ${esc(v.label)}</label>`).join("")}
+        </div>
+        <label for="palette">How your language sounds (for the word forge)</label>
+        <select id="palette">${opts}</select>
+        <button class="wide" data-action="start">Begin</button>
+    </div>`;
+}
+
+function renderGen0() {
+    return `
+    <div class="panel">
+        <h2>Create the first ${GEN0_SIZE} words</h2>
+        <p class="small left">Go round the table. On your turn, coin a word for one concept below. Write the word on the front
+        of a sticky note and the meaning on the back, then file it alphabetically in the dictionary.
+        <b>Yes, no, I</b> and <b>know</b> are mandatory. Tap any other concept to swap it.</p>
+        <div class="chips">
+            ${S.gen0.map((w, i) => i < GEN0_FIXED.length
+                ? `<span class="chip fixed">${esc(w)}</span>`
+                : `<button class="chip" data-action="swapGen0" data-i="${i}">${esc(w)}</button>`).join("")}
+        </div>
+        <p class="small left"><b>Coining rules:</b> stick to one sound system, so don't borrow from real languages.
+        Avoid anything that sounds like the meaning. Keep words to 1–4 syllables.</p>
+        <p class="small left"><b>Ritual of encounter:</b> when the words are done, each player introduces themselves using only
+        the words for <i>I</i> and <i>know</i>.</p>
+        <button class="wide" data-action="beginGen1">Start Generation 1</button>
+    </div>`;
+}
+
+function renderCovered() {
+    const m = mentorName();
+    return `
+    <div class="panel">
+        <p>${m ? `<b>${esc(m)}</b>, you are the Mentor.` : "Mentor's turn."} Take the phone so no one else can see it.</p>
+        <button class="wide" data-action="reveal">Show me my card</button>
+        <p class="small">Enlighten tokens this round</p>
+        <div class="tokens">${tokenPips()}</div>
+    </div>`;
+}
+
+function renderChoosing() {
+    return `
+    <div class="panel">
+        <h2>Pick one to teach</h2>
+        <p class="small">Mentor only! Choose the one you think you can explain in your new language.</p>
+        ${S.card.map((it, i) => `
+            <div class="word-card" data-action="choose" data-i="${i}">
+                <span class="cat">${CAT[it.cat].icon} ${CAT[it.cat].label}</span><span>${esc(it.word)}</span>
+            </div>`).join("")}
+        <button class="secondary" data-action="redraw" ${S.redraws ? "" : "disabled"}>Redraw card (${S.redraws} left this game)</button>
+        <button class="secondary" data-action="hide">Hide</button>
+    </div>`;
+}
+
+function renderEnlighten() {
+    const it = S.card[S.choice];
+    const gestures = S.gen <= 2 ? "Gestures are allowed in Generations 1–2." : "No gestures from Generation 3 onwards. Words only!";
+    return `
+    <div class="panel">
+        <h2>Enlighten</h2>
+        <p class="small left">The Mentor coins a word for the secret knowledge, writes it on a sticky note and shows it.
+        They may also coin one <b>support word</b> (front only). Then they explain using only the new language.
+        ${gestures} Students may ask questions in the new language. To guess, say “I know” in the new language and then
+        name your guess in your own language.</p>
+        <div class="tokens">${tokenPips()}</div>
+        <div class="small">Each guess costs one token</div>
+        <button class="good" data-action="right">✓ Right guess</button>
+        <button class="bad" data-action="wrong">✗ Wrong guess</button>
+        <div>
+            ${ui.peek
+                ? `<div class="big">${CAT[it.cat].icon} ${esc(it.word)}</div>`
+                : `<button class="link" data-action="peek">Mentor: peek at the secret</button>`}
+        </div>
+    </div>
+    <div class="panel">
+        <h2>Hints</h2>
+        <p class="small">Each hint can be used once per word, and only if everyone agrees.</p>
+        <div class="hints">
+            ${HINTS.map(h => `<button class="secondary" data-action="hint" data-id="${h.id}" title="${esc(h.desc)}"
+                ${S.hints[h.id] || S.tokens <= h.cost ? "disabled" : ""}>${esc(h.name)}<br><span class="hint-cost">${"●".repeat(h.cost)}</span></button>`).join("")}
+        </div>
+        <ul class="small left">${HINTS.map(h => `<li><b>${h.name}:</b> ${esc(h.desc)}</li>`).join("")}</ul>
+        <button class="link" data-action="giveUp">Give up on this word</button>
+    </div>`;
+}
+
+function renderResult() {
+    const it = S.card[S.choice];
+    const last = S.gen === 5 && S.round === LENGTHS[S.length].rounds[4];
+    return `
+    <div class="panel">
+        <h2>${S.result.success ? "Enlightened!" : "Lost to history…"}</h2>
+        <div class="big">${esc(it.word)}</div>
+        <p>${S.result.success
+            ? `Your civilisation gains ${CAT[it.cat].icon} <b>${CAT[it.cat].label}</b>.`
+            : "No development this time."}</p>
+        <p class="small">Either way, write the meaning on the back of the Mentor's sticky note and file it in the dictionary.</p>
+        <button class="wide" data-action="next">${last ? "See your civilisation" : "Next round: pass to the left"}</button>
+    </div>`;
+}
+
+function renderEnd() {
+    const sc = score(S.civ);
+    const rounds = totalRounds();
+    const won = S.log.filter(l => l.success).length;
+    return `
+    <div class="panel">
+        <h2>${esc(titleFor(sc.total, rounds))}</h2>
+        <div class="big">${sc.total} points</div>
+        <p class="small">${won} of ${rounds} words enlightened · ${sc.base} from tokens · ${sc.sets} complete set${sc.sets === 1 ? "" : "s"} × 4</p>
+    </div>
+    <div class="panel left">
+        <h2>The chronicle</h2>
+        <ul class="log">${S.log.map(l => `<li>${l.success ? "✓" : "✗"} <b>${esc(l.word)}</b>
+            <span class="small">Gen ${l.gen} · ${CAT[l.cat].icon}${l.mentor ? " · taught by " + esc(l.mentor) : ""}</span></li>`).join("")}</ul>
+        <p class="small">Now agree on your <b>Great Words</b>: the three words your civilisation will remember.
+        Tell the story of how each one was born and how its meaning drifted.</p>
+    </div>`;
+}
+
+function renderCiv() {
+    if (!S || S.phase === "setup" || S.phase === "gen0") return "";
+    const sc = score(S.civ);
+    return `
+    <div class="panel">
+        <h2>Civilisation</h2>
+        <div class="civ">
+            ${CATS.map(c => `<button data-action="bonus" data-cat="${c}" title="Tap to spend on a bonus word">
+                <span>${CAT[c].icon}</span><span class="n">${S.civ[c].n}</span>
+                <span class="f">${S.civ[c].n - S.civ[c].used} unused</span></button>`).join("")}
+        </div>
+        <p class="small">${sc.total} points: ${esc(titleFor(sc.total, Math.max(1, roundsDone())))}.
+        Tap a type to spend 2 tokens (or 1 ✨) on a bonus word.</p>
+    </div>`;
+}
+
+function renderTools() {
+    const palette = PALETTES[S ? S.palette : 0];
+    return `
+    <div class="panel">
+        <details ${ui.forge.length ? "open" : ""}>
+            <summary>Word forge: stuck for a sound?</summary>
+            <p class="small">Random words in the “${esc(palette.name)}” style. Borrow, bend or mash them together.</p>
+            <div class="chips forge">${ui.forge.map(w => `<span class="chip">${esc(w)}</span>`).join("")}</div>
+            <button class="secondary" data-action="forge">${ui.forge.length ? "More words" : "Forge words"}</button>
+        </details>
+    </div>
+    ${S && S.phase !== "gen0" ? `<div class="panel">
+        <details>
+            <summary>Scoring</summary>
+            <p class="small">Each ${CAT.everyday.icon}${CAT.communal.icon}${CAT.military.icon}${CAT.science.icon} token
+            is worth 1 point and each ✨ is worth 3. A set of all four basic kinds earns 4 bonus points, and ✨ can fill a gap
+            in a set. Unused Enlighten tokens carry over to the next round, up to ${MAX_TOKENS}. New tokens per round:
+            Generation 1: 5, Generation 2: 4, Generation 3: 3, Generation 4: 2, Generation 5: 1.</p>
+        </details>
+    </div>` : ""}`;
+}
+
+function renderOverlay() {
+    const o = document.getElementById("overlay");
+    if (!ui.ancestor || !S) { o.innerHTML = ""; return; }
+    o.innerHTML = `
+    <div class="overlay" data-action="closeOverlay">
+        <div class="panel">
+            <h2>Ancestor</h2>
+            <p class="small">Mentor: point at the first word that is closest to the secret.</p>
+            <div class="chips">${S.gen0.map(w => `<span class="chip">${esc(w)}</span>`).join("")}</div>
+            <button data-action="closeOverlay">Close</button>
+        </div>
+    </div>`;
+}
+
+function render() {
+    renderBanner();
+    const main = document.getElementById("main");
+    let html;
+    if (!S) html = renderSetup();
+    else html = {
+        gen0: renderGen0, covered: renderCovered, choosing: renderChoosing,
+        enlighten: renderEnlighten, result: renderResult, end: renderEnd
+    }[S.phase]();
+    main.innerHTML = html + renderCiv() + renderTools();
+    document.getElementById("footer").innerHTML = S ? `
+        <button class="link" data-action="undo" ${undoStack.length ? "" : "disabled"}>Undo</button>
+        <button class="link" data-action="showAncestor">First words</button>
+        <button class="link" data-action="newGame">New game</button>` : "";
+    renderOverlay();
+    ui.prevTokens = S ? S.tokens : null;
+}
+
+render();
 </script>
 
 </body>
