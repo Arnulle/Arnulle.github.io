@@ -86,6 +86,33 @@
 			color: var(--muted);
 		}
 
+		.file-load {
+			position: relative;
+			width: fit-content;
+			padding: 10px 16px;
+			border: 1px solid var(--accent);
+			border-radius: 12px;
+			color: var(--accent);
+			font-weight: 600;
+			cursor: pointer;
+		}
+
+		.file-load[hidden] {
+			display: none;
+		}
+
+		.file-load:hover,
+		.file-load:focus-within {
+			background: rgba(46, 211, 230, 0.1);
+		}
+
+		.file-load input {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			opacity: 0;
+		}
+
 		.layout {
 			display: grid;
 			gap: 18px;
@@ -141,7 +168,7 @@
 		}
 
 		select {
-			max-width: 55%;
+			max-width: 62%;
 			padding: 4px 8px;
 			border: 1px solid rgba(140, 200, 210, 0.28);
 			border-radius: 8px;
@@ -301,6 +328,24 @@
 			width: 100%;
 			height: auto;
 			margin-top: 12px;
+			cursor: crosshair;
+			touch-action: manipulation;
+			user-select: none;
+		}
+
+		.plot-hint {
+			margin-top: 6px;
+			font-size: 0.85rem;
+			color: var(--muted);
+		}
+
+		#plot .hover-label {
+			fill: var(--text);
+			font-size: 12px;
+			font-weight: 600;
+			paint-order: stroke;
+			stroke: #061419;
+			stroke-width: 4px;
 		}
 
 		#plot text {
@@ -338,10 +383,22 @@
 				emitter density is derived from PL amplitude using linear conversion.
 			</p>
 			<div id="status" class="status">Loading table data...</div>
+			<label class="file-load" id="fileLoad" hidden>
+				Load T_center_amplitude_vs_temperature.json
+				<input id="fileInput" type="file" accept=".json,application/json" />
+			</label>
 		</section>
 
 		<div class="layout">
 		<section class="card" aria-label="inputs">
+			<div class="field">
+				<div class="field-head">
+					<label for="waferSelect">Wafer</label>
+					<select id="waferSelect"></select>
+				</div>
+				<div class="hint">Selects which annealing series the calculator uses.</div>
+			</div>
+
 			<div class="field">
 				<div class="field-head">
 					<label for="temperatureInput">Annealing temperature</label>
@@ -440,153 +497,14 @@
 				</div>
 			</div>
 			<svg id="plot" viewBox="0 0 800 380" role="img" aria-label="PL amplitude versus annealing temperature, log scale"></svg>
+			<div class="plot-hint">Click the plot to pick an annealing temperature. Clicks near a measured temperature snap to it.</div>
 		</section>
 		</div>
 		</div>
 	</main>
 
-	<script type="application/json" id="embeddedData">
-{
-  "center": "T",
-  "label": "T Centres",
-  "wavelength_nm": 1326.0,
-  "PL_to_emitter_density_conversion_factor": 0.004164,
-  "PL_to_emitter_density_conversion_factor_uncertainty": 0.003085,
-  "PL_setups": {"Oslo":{"factor": 1.0, "uncertainty": 0.0}, "KK2":{"factor": 100.0, "uncertainty": 50 }},
-  "RTP_tool_offsets_C": {"AccuThermo_HCO": 0, "Jipelec_DTU": 10},
-  "records": [
-    {
-      "annealing_temperature_C": 390.0,
-      "amplitude_counts_per_s": 1.483582150108077,
-      "amplitude_uncertainty_counts_per_s": 0.3025142056644097,
-      "subject_id": "B047002A37"
-    },
-    {
-      "annealing_temperature_C": 405.0,
-      "amplitude_counts_per_s": 5.542886678329312,
-      "amplitude_uncertainty_counts_per_s": 0.38546097613359437,
-      "subject_id": "B047002A38"
-    },
-    {
-      "annealing_temperature_C": 420.0,
-      "amplitude_counts_per_s": 19.867287339158324,
-      "amplitude_uncertainty_counts_per_s": 0.38568246273204515,
-      "subject_id": "B047002A39"
-    },
-    {
-      "annealing_temperature_C": 435.0,
-      "amplitude_counts_per_s": 83.9060014223177,
-      "amplitude_uncertainty_counts_per_s": 0.615734443643324,
-      "subject_id": "B047002A40"
-    },
-    {
-      "annealing_temperature_C": 450.0,
-      "amplitude_counts_per_s": 134.58758020242107,
-      "amplitude_uncertainty_counts_per_s": 0.8476593102466727,
-      "subject_id": "B047002A41"
-    },
-    {
-      "annealing_temperature_C": 465.0,
-      "amplitude_counts_per_s": 469.8825364704692,
-      "amplitude_uncertainty_counts_per_s": 2.410269744048415,
-      "subject_id": "B047002A42"
-    },
-    {
-      "annealing_temperature_C": 465.0,
-      "amplitude_counts_per_s": 448.64753397667766,
-      "amplitude_uncertainty_counts_per_s": 2.980956199715506,
-      "subject_id": "B047002A860001"
-    },
-    {
-      "annealing_temperature_C": 480.0,
-      "amplitude_counts_per_s": 446.419096907854,
-      "amplitude_uncertainty_counts_per_s": 3.133651911470639,
-      "subject_id": "B047002A860002"
-    },
-    {
-      "annealing_temperature_C": 495.0,
-      "amplitude_counts_per_s": 1615.1526213040945,
-      "amplitude_uncertainty_counts_per_s": 10.267149343405885,
-      "subject_id": "B047002A860003"
-    },
-    {
-      "annealing_temperature_C": 510.0,
-      "amplitude_counts_per_s": 5914.0944874448505,
-      "amplitude_uncertainty_counts_per_s": 37.65264606947411,
-      "subject_id": "B047002A860004"
-    },
-    {
-      "annealing_temperature_C": 515.0,
-      "amplitude_counts_per_s": 5689.764098693815,
-      "amplitude_uncertainty_counts_per_s": 35.155734690716955,
-      "subject_id": "B047002A860011"
-    },
-    {
-      "annealing_temperature_C": 520.0,
-      "amplitude_counts_per_s": 7467.668811752438,
-      "amplitude_uncertainty_counts_per_s": 47.619804324688,
-      "subject_id": "B047002A860012"
-    },
-    {
-      "annealing_temperature_C": 525.0,
-      "amplitude_counts_per_s": 7176.216346480185,
-      "amplitude_uncertainty_counts_per_s": 42.69199264752021,
-      "subject_id": "B047002A860005"
-    },
-    {
-      "annealing_temperature_C": 525.0,
-      "amplitude_counts_per_s": 7413.043630133989,
-      "amplitude_uncertainty_counts_per_s": 46.146857835036435,
-      "subject_id": "B047002A860013"
-    },
-    {
-      "annealing_temperature_C": 525.0,
-      "amplitude_counts_per_s": 6154.887428959789,
-      "amplitude_uncertainty_counts_per_s": 39.695334116064934,
-      "subject_id": "B047002A880006"
-    },
-    {
-      "annealing_temperature_C": 530.0,
-      "amplitude_counts_per_s": 8192.691457049,
-      "amplitude_uncertainty_counts_per_s": 51.07711815031601,
-      "subject_id": "B047002A860014"
-    },
-    {
-      "annealing_temperature_C": 535.0,
-      "amplitude_counts_per_s": 6408.602761757559,
-      "amplitude_uncertainty_counts_per_s": 38.2926098020461,
-      "subject_id": "B047002A860015"
-    },
-    {
-      "annealing_temperature_C": 540.0,
-      "amplitude_counts_per_s": 4716.549913689548,
-      "amplitude_uncertainty_counts_per_s": 28.400774283293153,
-      "subject_id": "B047002A860006"
-    },
-    {
-      "annealing_temperature_C": 555.0,
-      "amplitude_counts_per_s": 560.3507358470869,
-      "amplitude_uncertainty_counts_per_s": 3.522649943148887,
-      "subject_id": "B047002A860007"
-    },
-    {
-      "annealing_temperature_C": 570.0,
-      "amplitude_counts_per_s": 28.99279221180675,
-      "amplitude_uncertainty_counts_per_s": 0.5782089660793661,
-      "subject_id": "B047002A860008"
-    },
-    {
-      "annealing_temperature_C": 585.0,
-      "amplitude_counts_per_s": 7.067209045741781,
-      "amplitude_uncertainty_counts_per_s": 0.5226253773770253,
-      "subject_id": "B047002A860009"
-    }
-  ]
-}
-	</script>
 	<script>
 		const DATA_FILE = "T_center_amplitude_vs_temperature.json";
-	    const FALLBACK_CONVERSION_FACTOR = 0.004164;
 		const MEMBRANE_THICKNESS_NM = 220;
 		const SI_ATOM_DENSITY_CM3 = 5.0e22;
 		// μm⁻² -> cm⁻²  is ×1e8; dividing by the thickness in cm gives cm⁻³.
@@ -613,14 +531,20 @@
 			outputs[kind] = document.getElementById(`${kind}Value`);
 			outputs[`${kind}Meta`] = document.getElementById(`${kind}Meta`);
 		}
+		const waferSelect = document.getElementById("waferSelect");
 		const toolSelect = document.getElementById("toolSelect");
 		const setupSelect = document.getElementById("setupSelect");
+		const fileLoad = document.getElementById("fileLoad");
+		const fileInput = document.getElementById("fileInput");
+		const defaultHints = Object.fromEntries(KINDS.map((kind) => [kind, hints[kind].textContent]));
 
 		const status = document.getElementById("status");
 		const plot = document.getElementById("plot");
 		let dataModel = null;
 		let updateLock = false;
 		let lastSourceKind = null;
+		// Set by renderPlot so pointer events on the plot can map back to data values.
+		let plotGeometry = null;
 
 		function formatNumber(value, kind) {
 			if (!Number.isFinite(value)) {
@@ -858,7 +782,7 @@
 			return {
 				referenceAmplitude,
 				referenceRelative: combinedRelative(parts.referenceAmplitude),
-				amplitude: referenceAmplitude / settings.setup.factor,
+				amplitude: referenceAmplitude / settings.setup.toReference,
 				amplitudeRelative: combinedRelative(parts.amplitude),
 				amplitudeParts: parts.amplitude,
 				density,
@@ -926,7 +850,7 @@
 
 		function toReferenceAmplitude(kind, value, settings) {
 			if (kind === "amplitude") {
-				return value * settings.setup.factor;
+				return value * settings.setup.toReference;
 			}
 			const density = kind === "density"
 				? value
@@ -1011,14 +935,16 @@
 				hints.temperature.textContent = "No annealing temperature in the measured range gives this value.";
 			}
 
+			const isReferenceSetup = settings.setup.name === dataModel.referenceSetup;
+			const setupConversion = `× ${formatFactor(settings.setup.toReference)} ± ${formatFactor(settings.setup.toReferenceUncertainty, 2)}`;
 			if (sourceKind === "amplitude") {
-				hints.amplitude.textContent = settings.setup.factor === 1 && !settings.setup.uncertainty
+				hints.amplitude.textContent = isReferenceSetup
 					? "Used as the input."
-					: `Used as the input, measured on ${setupName}: × ${settings.setup.factor} ± ${settings.setup.uncertainty} gives ${formatPlusMinus(result.referenceAmplitude, result.referenceRelative, "amplitude")} counts/s on ${referenceSetup}.`;
+					: `Used as the input, measured on ${setupName}: ${setupConversion} gives ${formatPlusMinus(result.referenceAmplitude, result.referenceRelative, "amplitude")} counts/s on ${referenceSetup}.`;
 			} else {
-				hints.amplitude.textContent = settings.setup.factor === 1 && !settings.setup.uncertainty
+				hints.amplitude.textContent = isReferenceSetup
 					? "Interpolated from the mean PL at each annealing temperature."
-					: `Interpolated from the curve (${formatNumber(result.referenceAmplitude, "amplitude")} counts/s on ${referenceSetup}) and divided by the ${setupName} factor of ${settings.setup.factor} ± ${settings.setup.uncertainty}.`;
+					: `Interpolated from the curve (${formatNumber(result.referenceAmplitude, "amplitude")} counts/s on ${referenceSetup}), converted to ${setupName} with the inverse of ${setupConversion}.`;
 			}
 
 			const derivedNote = {
@@ -1101,6 +1027,7 @@
 			if (!dataModel) {
 				return;
 			}
+			selectWafer(waferSelect.value);
 			if (lastSourceKind) {
 				recalculate(lastSourceKind);
 			} else {
@@ -1165,6 +1092,8 @@
 				return innerBottom - ((clamped - yMinLog) / (yMaxLog - yMinLog)) * (innerBottom - innerTop);
 			};
 
+			plotGeometry = { innerLeft, innerRight, innerTop, innerBottom, xMin, xMax, offset, yScale, hover: null };
+
 			const gridStroke = "rgba(140, 200, 210, 0.12)";
 			const axisStroke = "rgba(140, 200, 210, 0.35)";
 
@@ -1186,6 +1115,7 @@
 			}
 			svgElement("line", { x1: innerLeft, x2: innerRight, y1: innerBottom, y2: innerBottom, stroke: axisStroke }, plot);
 			svgText(`Annealing temperature on ${displayName(settings.tool.name)} (°C)`, { x: (innerLeft + innerRight) / 2, y: height - 8, "text-anchor": "middle" }, plot);
+			svgText(`Wafer ${dataModel.label}`, { x: innerLeft + 8, y: innerTop + 14 }, plot);
 			svgText(`PL amplitude on ${displayName(dataModel.referenceSetup)} (counts/s)`, {
 				x: -(innerTop + innerBottom) / 2,
 				y: 16,
@@ -1220,8 +1150,27 @@
 				}
 			}
 
-			const curvePoints = dataModel.amplitudeCurve
-				.map((p) => `${xScale(p.temperature).toFixed(1)},${yScale(p.amplitude).toFixed(1)}`)
+			// The calculator interpolates linearly in PL, which is curved on the log axis.
+			// Sample each segment so the drawn line is the curve the numbers come from.
+			const CURVE_SAMPLES_PER_SEGMENT = 40;
+			const curve = dataModel.amplitudeCurve;
+			const curveCoordinates = [];
+			curve.forEach((p, i) => {
+				if (i === 0) {
+					curveCoordinates.push([p.temperature, p.amplitude]);
+					return;
+				}
+				const q = curve[i - 1];
+				for (let s = 1; s <= CURVE_SAMPLES_PER_SEGMENT; s += 1) {
+					const f = s / CURVE_SAMPLES_PER_SEGMENT;
+					curveCoordinates.push([
+						q.temperature + f * (p.temperature - q.temperature),
+						q.amplitude + f * (p.amplitude - q.amplitude)
+					]);
+				}
+			});
+			const curvePoints = curveCoordinates
+				.map(([t, a]) => `${xScale(t).toFixed(1)},${yScale(a).toFixed(1)}`)
 				.join(" ");
 			svgElement("polyline", {
 				points: curvePoints,
@@ -1254,6 +1203,15 @@
 					`${record.subjectId}\n${formatToolTemperature(record.temperature, settings)} °C on ${displayName(settings.tool.name)}\n` +
 					`${formatNumber(record.amplitude, "amplitude")} ± ${formatNumber(record.uncertainty, "amplitude")} counts/s on ${displayName(dataModel.referenceSetup)}`;
 			}
+
+			// Hover guide; pointer handlers show it and move it to the front.
+			const hover = svgElement("g", { "pointer-events": "none", visibility: "hidden" }, plot);
+			plotGeometry.hover = {
+				group: hover,
+				line: svgElement("line", { y1: innerTop, y2: innerBottom, stroke: "#e8f6f8", "stroke-opacity": 0.5, "stroke-width": 1 }, hover),
+				dot: svgElement("circle", { r: 4.5, fill: "#2ed3e6", stroke: "#061419", "stroke-width": 2 }, hover),
+				label: svgText("", { y: innerTop + 32, class: "hover-label" }, hover)
+			};
 
 			if (!showSelection) {
 				return;
@@ -1296,6 +1254,76 @@
 			});
 		}
 
+		// Clicks within this many viewBox units of a measured temperature snap to it.
+		const SNAP_DISTANCE = 6;
+
+		// Maps a pointer event to a reference-frame temperature on the measured range,
+		// or null when the pointer is outside the plotting area.
+		function pointerToTemperature(event) {
+			if (!dataModel || !plotGeometry) {
+				return null;
+			}
+			const matrix = plot.getScreenCTM();
+			if (!matrix) {
+				return null;
+			}
+			const point = new DOMPoint(event.clientX, event.clientY).matrixTransform(matrix.inverse());
+			const g = plotGeometry;
+			if (point.x < g.innerLeft || point.x > g.innerRight || point.y < g.innerTop || point.y > g.innerBottom) {
+				return null;
+			}
+			const unitsPerDegree = (g.innerRight - g.innerLeft) / (g.xMax - g.xMin);
+			const toolTemperature = g.xMin + (point.x - g.innerLeft) / unitsPerDegree;
+			const range = dataModel.temperatureRange;
+			let temperature = Math.min(Math.max(toolTemperature - g.offset, range.min), range.max);
+
+			const nearest = dataModel.amplitudeCurve.reduce((best, p) =>
+				Math.abs(p.temperature - temperature) < Math.abs(best.temperature - temperature) ? p : best);
+			if (Math.abs(nearest.temperature - temperature) * unitsPerDegree <= SNAP_DISTANCE) {
+				temperature = nearest.temperature;
+			} else {
+				temperature = Math.round(temperature + g.offset) - g.offset;
+			}
+			return temperature;
+		}
+
+		function updateHover(event) {
+			const hover = plotGeometry?.hover;
+			if (!hover) {
+				return;
+			}
+			const temperature = pointerToTemperature(event);
+			if (temperature === null) {
+				hover.group.setAttribute("visibility", "hidden");
+				return;
+			}
+			const g = plotGeometry;
+			const settings = currentSettings();
+			const amplitude = interpolate(dataModel.amplitudeCurve, temperature, "temperature", "amplitude");
+			const x = g.innerLeft + ((temperature + g.offset - g.xMin) / (g.xMax - g.xMin)) * (g.innerRight - g.innerLeft);
+			hover.line.setAttribute("x1", x);
+			hover.line.setAttribute("x2", x);
+			hover.dot.setAttribute("cx", x);
+			hover.dot.setAttribute("cy", g.yScale(amplitude));
+			// Keep the readout inside the plot: flip it to the left of the line on the right half.
+			const flip = x > (g.innerLeft + g.innerRight) / 2;
+			hover.label.setAttribute("x", flip ? x - 8 : x + 8);
+			hover.label.setAttribute("text-anchor", flip ? "end" : "start");
+			hover.label.textContent = `${formatToolTemperature(temperature, settings)} °C · ${formatNumber(amplitude, "amplitude")} counts/s`;
+			hover.group.setAttribute("visibility", "visible");
+			plot.appendChild(hover.group);
+		}
+
+		function selectFromPlot(event) {
+			const temperature = pointerToTemperature(event);
+			if (temperature === null) {
+				return;
+			}
+			inputs.temperature.value = formatToolTemperature(temperature, currentSettings());
+			recalculate("temperature");
+			updateHover(event);
+		}
+
 		async function fetchPayload() {
 			const requestUrl = new URL(DATA_FILE, window.location.href);
 			requestUrl.searchParams.set("v", String(Date.now()));
@@ -1306,21 +1334,6 @@
 			return response.json();
 		}
 
-		// Browsers block fetch() for pages opened from disk (file://), so fall back to
-		// the copy of the JSON embedded in this page. Keep it in sync with DATA_FILE.
-		async function loadPayload() {
-			try {
-				return { payload: await fetchPayload(), source: DATA_FILE };
-			} catch (error) {
-				const embedded = document.getElementById("embeddedData");
-				if (!embedded) {
-					throw error;
-				}
-				console.warn(`Falling back to embedded data: ${error.message}`);
-				return { payload: JSON.parse(embedded.textContent), source: "the copy embedded in this page" };
-			}
-		}
-
 		function readTools(payload) {
 			const entries = Object.entries(payload.RTP_tool_offsets_C ?? {})
 				.map(([name, offset]) => ({ name, offset: Number(offset) }))
@@ -1328,38 +1341,35 @@
 			return entries.length ? entries : [{ name: "Reference", offset: 0 }];
 		}
 
+		// A setup's factor in the JSON multiplies a value measured on that setup to give the
+		// reference-setup (factor 1) value, e.g. Atto03 counts × 0.294 = Oslo counts.
 		function readSetups(payload) {
 			const entries = Object.entries(payload.PL_setups ?? {})
-				.map(([name, setup]) => ({
-					name,
-					factor: Number(setup.factor),
-					uncertainty: Number(setup.uncertainty) || 0
-				}))
+				.map(([name, setup]) => {
+					const factor = Number(setup.factor);
+					const uncertainty = Math.abs(Number(setup.uncertainty)) || 0;
+					return { name, factor, uncertainty, toReference: factor, toReferenceUncertainty: uncertainty };
+				})
 				.filter((entry) => Number.isFinite(entry.factor) && entry.factor > 0);
-			return entries.length ? entries : [{ name: "Reference", factor: 1, uncertainty: 0 }];
+			return entries.length
+				? entries
+				: [{ name: "Reference", factor: 1, uncertainty: 0, toReference: 1, toReferenceUncertainty: 0 }];
 		}
 
-		async function loadModel() {
-			const { payload, source } = await loadPayload();
-			const records = Array.isArray(payload.records) ? payload.records : [];
+		function formatFactor(value, digits = 3) {
+			return String(Number(value.toPrecision(digits)));
+		}
+
+		// Everything the calculator needs from one wafer's annealing series.
+		function buildCurve(name, wafer) {
+			const records = Array.isArray(wafer.records) ? wafer.records : [];
 			const amplitudeCurve = averageByTemperature(records);
 			if (amplitudeCurve.length < 2) {
-				throw new Error("The JSON file needs at least two valid records.");
+				throw new Error(`Wafer ${name} needs at least two valid records.`);
 			}
 
 			const amplitudes = amplitudeCurve.map((entry) => entry.amplitude);
 			const temperatures = amplitudeCurve.map((entry) => entry.temperature);
-			const factor = Number(
-				payload.PL_to_emitter_density_conversion_factor ??
-				payload.pl_to_emitter_density_conversion_factor ??
-				payload.conversion_factor ??
-				FALLBACK_CONVERSION_FACTOR
-			);
-			if (!Number.isFinite(factor) || factor <= 0) {
-				throw new Error("Missing or invalid PL_to_emitter_density_conversion_factor.");
-			}
-			const factorUncertainty = Math.abs(Number(payload.PL_to_emitter_density_conversion_factor_uncertainty)) || 0;
-
 			const peakIndex = amplitudes.indexOf(Math.max(...amplitudes));
 			const risingSegments = [];
 			for (let index = 0; index < peakIndex; index += 1) {
@@ -1370,23 +1380,13 @@
 				fallingSegments.push([amplitudeCurve[index], amplitudeCurve[index + 1]]);
 			}
 
-			const tools = readTools(payload);
-			const setups = readSetups(payload);
-			// The curve is recorded on the tool with zero offset and the setup with factor 1.
-			const referenceTool = (tools.find((tool) => tool.offset === 0) ?? tools[0]).name;
-			const referenceSetup = (setups.find((setup) => setup.factor === 1 && !setup.uncertainty) ?? setups[0]).name;
-
 			return {
-				conversionFactor: factor,
-				conversionFactorUncertainty: factorUncertainty,
+				name,
+				label: wafer.label ?? name,
 				amplitudeCurve,
 				peak: amplitudeCurve[peakIndex],
 				risingSegments,
 				fallingSegments,
-				tools,
-				setups,
-				referenceTool,
-				referenceSetup,
 				records: records
 					.map((record) => ({
 						temperature: Number(record.annealing_temperature_C),
@@ -1396,7 +1396,6 @@
 					}))
 					.filter((record) => Number.isFinite(record.temperature) && Number.isFinite(record.amplitude)),
 				recordCount: records.length,
-				source,
 				temperatureRange: {
 					min: Math.min(...temperatures),
 					max: Math.max(...temperatures)
@@ -1404,36 +1403,106 @@
 			};
 		}
 
+		function buildModel(payload, source) {
+			const factor = Number(payload.PL_to_emitter_density_conversion_factor);
+			if (!Number.isFinite(factor) || factor <= 0) {
+				throw new Error("Missing or invalid PL_to_emitter_density_conversion_factor.");
+			}
+			const factorUncertainty = Math.abs(Number(payload.PL_to_emitter_density_conversion_factor_uncertainty)) || 0;
+
+			const wafers = Object.entries(payload.wafers ?? {}).map(([name, wafer]) => buildCurve(name, wafer));
+			if (!wafers.length) {
+				throw new Error("The JSON file needs a \"wafers\" entry with at least one wafer.");
+			}
+
+			const tools = readTools(payload);
+			const setups = readSetups(payload);
+			// The curves are recorded on the tool with zero offset and the setup with factor 1.
+			const referenceTool = (tools.find((tool) => tool.offset === 0) ?? tools[0]).name;
+			const referenceSetup = (setups.find((setup) => setup.factor === 1 && !setup.uncertainty) ?? setups[0]).name;
+
+			return {
+				conversionFactor: factor,
+				conversionFactorUncertainty: factorUncertainty,
+				wafers,
+				tools,
+				setups,
+				referenceTool,
+				referenceSetup,
+				source,
+				// The selected wafer's curve fields are copied onto the model; see selectWafer.
+				...wafers[0]
+			};
+		}
+
+		function selectWafer(name) {
+			const wafer = dataModel.wafers.find((entry) => entry.name === name) ?? dataModel.wafers[0];
+			Object.assign(dataModel, wafer);
+		}
+
 		function initialize() {
 			for (const kind of KINDS) {
 				wireInput(kind);
 			}
+			waferSelect.addEventListener("change", onSettingsChange);
 			toolSelect.addEventListener("change", onSettingsChange);
 			setupSelect.addEventListener("change", onSettingsChange);
+			fileInput.addEventListener("change", loadPickedFile);
+			plot.addEventListener("click", selectFromPlot);
+			plot.addEventListener("pointermove", updateHover);
+			plot.addEventListener("pointerleave", () => plotGeometry?.hover?.group.setAttribute("visibility", "hidden"));
 			clearOutputs();
 			setStatus("Loading table data...");
-			loadModel()
-				.then((model) => {
-					dataModel = model;
-					fillSelect(toolSelect, model.tools, (tool) =>
-						tool.name === model.referenceTool
-							? displayName(tool.name)
-							: `${displayName(tool.name)} (${tool.offset > 0 ? "+" : ""}${tool.offset} °C)`);
-					fillSelect(setupSelect, model.setups, (setup) =>
-						setup.name === model.referenceSetup
-							? displayName(setup.name)
-							: `${displayName(setup.name)} (×${setup.factor} ± ${setup.uncertainty})`);
-					toolSelect.value = model.referenceTool;
-					setupSelect.value = model.referenceSetup;
-					renderPlot(null, currentSettings());
-					setStatus(`Loaded ${model.recordCount} records from ${model.source}. Enter any one value to calculate the others.`);
-				})
+			fetchPayload()
+				.then((payload) => applyModel(buildModel(payload, DATA_FILE)))
 				.catch((error) => {
 					console.error(error);
-					setStatus(error.message, "error");
+					// Browsers block fetch() for pages opened from disk (file://).
+					const message = window.location.protocol === "file:"
+						? `This page was opened from disk, so the browser will not let it read ${DATA_FILE}. Load the file by hand, or open the page through a web server.`
+						: error.message;
+					setStatus(message, "error");
+					fileLoad.hidden = false;
 					hints.temperature.textContent = "Unable to load the JSON table.";
-					hints.amplitude.textContent = "Check that the JSON file is present in the same folder as this page.";
+					hints.amplitude.textContent = `Use the button above to load ${DATA_FILE}.`;
 					hints.density.textContent = "The calculator is waiting for a valid data file.";
+				});
+		}
+
+		function applyModel(model) {
+			dataModel = model;
+			fileLoad.hidden = true;
+			fillSelect(toolSelect, model.tools, (tool) =>
+				tool.name === model.referenceTool
+					? displayName(tool.name)
+					: `${displayName(tool.name)} (${tool.offset > 0 ? "+" : ""}${tool.offset} °C)`);
+			fillSelect(setupSelect, model.setups, (setup) =>
+				setup.name === model.referenceSetup
+					? displayName(setup.name)
+					: `${displayName(setup.name)} (×${formatFactor(setup.toReference)} ± ${formatFactor(setup.toReferenceUncertainty, 2)})`);
+			fillSelect(waferSelect, model.wafers, (wafer) => wafer.label);
+			waferSelect.value = model.wafers[0].name;
+			toolSelect.value = model.referenceTool;
+			setupSelect.value = model.referenceSetup;
+			for (const kind of KINDS) {
+				hints[kind].textContent = defaultHints[kind];
+			}
+			onSettingsChange();
+			if (!lastSourceKind) {
+				setStatus(`Loaded ${model.recordCount} records from ${model.source}. Enter any one value to calculate the others.`);
+			}
+		}
+
+		function loadPickedFile() {
+			const file = fileInput.files[0];
+			if (!file) {
+				return;
+			}
+			file.text()
+				.then((text) => applyModel(buildModel(JSON.parse(text), file.name)))
+				.catch((error) => {
+					console.error(error);
+					setStatus(`Could not read ${file.name}: ${error.message}`, "error");
 				});
 		}
 

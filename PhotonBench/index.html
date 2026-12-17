@@ -24,7 +24,7 @@ button,input,select{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:2px solid var(--sel);outline-offset:2px}
 
-.app{display:grid;grid-template-rows:auto 1fr auto;height:100dvh;min-height:540px}
+.app{display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100vh;height:100dvh}
 
 header{display:flex;align-items:center;gap:18px;padding:10px 16px;
   background:linear-gradient(180deg,#1d222b,#161a21);border-bottom:1px solid var(--line);flex-wrap:wrap}
@@ -47,9 +47,11 @@ input[type=range]{accent-color:var(--sel);width:100px}
   font-variant-numeric:tabular-nums}
 .spacer{flex:1}
 
-main{display:grid;grid-template-columns:1fr 268px;min-height:0}
-#stage{position:relative;min-width:0;background:var(--bench)}
+main{display:grid;grid-template-columns:1fr 268px;grid-template-rows:minmax(0,1fr);min-height:0}
+#stage{position:relative;min-width:0;min-height:0;overflow:hidden;background:var(--bench)}
 canvas{display:block;width:100%;height:100%;touch-action:none}
+/* Out of flow, so the canvas buffer size can never feed back into the layout. */
+#cv{position:absolute;inset:0}
 .hint{position:absolute;left:14px;bottom:11px;font-family:var(--mono);font-size:10.5px;
   color:var(--faint);letter-spacing:.02em;pointer-events:none}
 .hint b{color:#7c8799;font-weight:500}
@@ -86,8 +88,8 @@ td:first-child{text-align:left;color:var(--dim)}
 .dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:7px;vertical-align:1px}
 tr.cc td:first-child{color:var(--coinc)}
 
-.tray{display:flex;align-items:center;gap:9px;padding:9px 16px;background:#161a21;
-  border-top:1px solid var(--line);overflow-x:auto}
+.tray{display:flex;flex-wrap:wrap;align-items:center;gap:7px 9px;padding:8px 16px;background:#161a21;
+  border-top:1px solid var(--line)}
 .tray .lbl{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;
   color:var(--faint);flex:none;margin-right:2px}
 .chip{flex:none;display:flex;align-items:center;gap:8px;padding:6px 12px 6px 7px;border-radius:8px;
@@ -100,6 +102,7 @@ tr.cc td:first-child{color:var(--coinc)}
 #ghost{position:fixed;pointer-events:none;z-index:50;opacity:.92}
 
 @media (max-width:900px){ main{grid-template-columns:1fr} aside{display:none} }
+@media (max-height:600px){ .hint{display:none} }
 @media (prefers-reduced-motion:reduce){ *{transition:none!important} }
 </style>
 </head>
