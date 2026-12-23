@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Photon Unit Calculator</title>
+	<meta name="description" content="Convert between photon wavelength (vacuum and air), frequency, energy and wavenumber." />
+	<style>
+		:root {
+			color-scheme: dark;
+			--bg: #061419;
+			--panel: rgba(9, 27, 34, 0.9);
+			--panel-2: rgba(14, 38, 48, 0.95);
+			--text: #eefbfc;
+			--muted: #9dbdc4;
+			--accent: #2ed3e6;
+			--accent-2: #ff9142;
+			--border: rgba(140, 200, 210, 0.22);
+			--error: #ff4f5e;
+			--warning: #ffb070;
+			--shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+		}
+
+		* { box-sizing: border-box; }
+
+		body {
+			margin: 0;
+			min-height: 100vh;
+			font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+			color: var(--text);
+			background:
+				radial-gradient(circle at top left, rgba(46, 211, 230, 0.18), transparent 28%),
+				radial-gradient(circle at right 20% bottom 10%, rgba(255, 145, 66, 0.12), transparent 24%),
+				linear-gradient(145deg, #051216 0%, #0a1d24 45%, #061419 100%);
+			background-attachment: fixed;
+		}
+
+		.shell {
+			width: min(720px, calc(100vw - 32px));
+			margin: 0 auto;
+			padding: 36px 0 48px;
+		}
+
+		.back {
+			display: inline-block;
+			margin-bottom: 18px;
+			color: var(--muted);
+			text-decoration: none;
+			font-size: 0.9rem;
+		}
+		.back:hover { color: var(--accent); }
+
+		h1 {
+			margin: 0 0 10px;
+			font-size: clamp(2rem, 5vw, 2.8rem);
+			line-height: 1.05;
+			letter-spacing: -0.03em;
+		}
+
+		.intro {
+			margin: 0 0 24px;
+			color: var(--muted);
+			line-height: 1.6;
+		}
+
+		.card {
+			padding: 10px 20px;
+			border: 1px solid var(--border);
+			border-radius: 20px;
+			background: linear-gradient(180deg, var(--panel), var(--panel-2));
+			box-shadow: var(--shadow);
+		}
+
+		.row {
+			display: grid;
+			grid-template-columns: 170px 1fr 72px 34px;
+			align-items: center;
+			gap: 12px;
+			padding: 14px 0;
+			border-top: 1px solid var(--border);
+		}
+		.row:first-child { border-top: 0; }
+
+		.row label {
+			font-weight: 700;
+			font-size: 0.95rem;
+			line-height: 1.3;
+		}
+		.row label small {
+			display: block;
+			color: var(--muted);
+			font-weight: 400;
+			font-size: 0.78rem;
+		}
+
+		input {
+			width: 100%;
+			min-width: 0;
+			padding: 10px 12px;
+			border: 1px solid rgba(140, 200, 210, 0.28);
+			border-radius: 10px;
+			background: rgba(4, 13, 17, 0.8);
+			color: var(--text);
+			font: inherit;
+			font-size: 1.1rem;
+			font-variant-numeric: tabular-nums;
+			outline: none;
+			transition: border-color 0.15s, box-shadow 0.15s;
+		}
+		input:focus {
+			border-color: var(--accent);
+			box-shadow: 0 0 0 4px rgba(46, 211, 230, 0.14);
+		}
+		.row.source input {
+			border-color: var(--accent-2);
+		}
+		.row.bad input {
+			border-color: var(--error);
+			box-shadow: 0 0 0 4px rgba(255, 79, 94, 0.14);
+		}
+
+		.unit {
+			color: var(--muted);
+			font-size: 0.95rem;
+		}
+
+		.copy {
+			width: 34px;
+			height: 34px;
+			padding: 0;
+			border: 1px solid var(--border);
+			border-radius: 8px;
+			background: transparent;
+			color: var(--muted);
+			cursor: pointer;
+			font-size: 0.95rem;
+		}
+		.copy:hover { color: var(--accent); border-color: var(--accent); }
+		.copy.done { color: var(--accent); }
+
+		.status {
+			min-height: 1.4em;
+			margin: 14px 4px 0;
+			color: var(--muted);
+			font-size: 0.88rem;
+			line-height: 1.5;
+		}
+		.status .warn { color: var(--warning); }
+		.status .err { color: var(--error); }
+
+		.notes {
+			margin-top: 28px;
+			color: var(--muted);
+			font-size: 0.85rem;
+			line-height: 1.6;
+		}
+		.notes h2 {
+			margin: 0 0 6px;
+			color: var(--text);
+			font-size: 0.95rem;
+		}
+		.notes code {
+			color: var(--text);
+			font-family: Consolas, "Courier New", monospace;
+			font-size: 0.85rem;
+		}
+		.notes ul { margin: 6px 0 0; padding-left: 20px; }
+
+		@media (max-width: 560px) {
+			.row {
+				grid-template-columns: 1fr 64px 34px;
+				row-gap: 6px;
+			}
+			.row label { grid-column: 1 / -1; }
+		}
+	</style>
+</head>
+<body>
+	<main class="shell">
+		<a class="back" href="../">← arnulf.</a>
+		<h1>Photon unit calculator</h1>
+		<p class="intro">Type in any field and the others update. Wavenumber, frequency and energy are calculated from the vacuum wavelength.</p>
+
+		<div class="card" id="fields">
+			<div class="row" data-key="vac">
+				<label for="f-vac">Wavelength<small>vacuum</small></label>
+				<input id="f-vac" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" />
+				<span class="unit">nm</span>
+				<button class="copy" type="button" title="Copy value" aria-label="Copy vacuum wavelength">⧉</button>
+			</div>
+			<div class="row" data-key="air">
+				<label for="f-air">Wavelength<small>standard air</small></label>
+				<input id="f-air" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" />
+				<span class="unit">nm</span>
+				<button class="copy" type="button" title="Copy value" aria-label="Copy air wavelength">⧉</button>
+			</div>
+			<div class="row" data-key="thz">
+				<label for="f-thz">Frequency</label>
+				<input id="f-thz" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" />
+				<span class="unit">THz</span>
+				<button class="copy" type="button" title="Copy value" aria-label="Copy frequency">⧉</button>
+			</div>
+			<div class="row" data-key="mev">
+				<label for="f-mev">Energy</label>
+				<input id="f-mev" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" />
+				<span class="unit">meV</span>
+				<button class="copy" type="button" title="Copy value" aria-label="Copy energy">⧉</button>
+			</div>
+			<div class="row" data-key="wn">
+				<label for="f-wn">Wavenumber<small>vacuum</small></label>
+				<input id="f-wn" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" />
+				<span class="unit">cm⁻¹</span>
+				<button class="copy" type="button" title="Copy value" aria-label="Copy wavenumber">⧉</button>
+			</div>
+		</div>
+
+		<div class="status" id="status" aria-live="polite"></div>
+
+		<section class="notes">
+			<h2>How it's calculated</h2>
+			<ul>
+				<li><code>ν = c / λ<sub>vac</sub></code>, <code>E = hc / λ<sub>vac</sub></code>, <code>ν̃ = 1 / λ<sub>vac</sub></code>, using the exact SI values of <i>h</i>, <i>c</i> and <i>e</i>.</li>
+				<li><code>λ<sub>air</sub> = λ<sub>vac</sub> / n<sub>air</sub></code>, with <i>n</i><sub>air</sub> from Ciddor (1996), <i>Appl. Opt.</i> <b>35</b>, 1566, for standard air: 15 °C, 101.325 kPa, dry, 450 ppm CO₂. The formula was fitted for 300–1690 nm. Outside that range λ<sub>air</sub> is extrapolated, and below 200 nm it is not calculated.</li>
+				<li>Converting an air wavelength back to vacuum is done by fixed-point iteration, which agrees to better than 10⁻¹² nm.</li>
+				<li>You can type a decimal comma (1326,5) or scientific notation (1.3265e3).</li>
+			</ul>
+		</section>
+	</main>
+
+	<script>
+		"use strict";
+
+		// Exact SI constants (2019 redefinition)
+		const C = 299792458;            // m/s
+		const H = 6.62607015e-34;       // J s
+		const QE = 1.602176634e-19;     // C
+		const HC_MEV_NM = H * C / QE * 1e9 * 1e3;  // hc in meV·nm ≈ 1 239 841.98
+		const C_THZ_NM = C * 1e9 / 1e12;            // c in THz·nm = 299 792.458
+
+		const AIR_MIN_NM = 200;                      // no λ_air below this
+		const CIDDOR_RANGE = [300, 1690];            // fitted range of the formula
+
+		// Ciddor (1996) refractive index of standard air
+		// (15 °C, 101 325 Pa, 0 % RH, 450 ppm CO2) as a function of vacuum wavelength in nm.
+		function nAir(lvacNm) {
+			const s2 = Math.pow(1e3 / lvacNm, 2);   // (vacuum wavenumber in µm⁻¹)²
+			return 1 + 1e-8 * (5792105 / (238.0185 - s2) + 167917 / (57.362 - s2));
+		}
+
+		function airToVac(lairNm) {
+			let lv = lairNm * 1.00027;
+			for (let i = 0; i < 8; i++) lv = lairNm * nAir(lv);
+			return lv;
+		}
+
+		// Each key: convert its value to vacuum wavelength (nm), and back.
+		const toVac = {
+			vac: v => v,
+			air: v => airToVac(v),
+			thz: v => C_THZ_NM / v,
+			mev: v => HC_MEV_NM / v,
+			wn:  v => 1e7 / v,
+		};
+		const fromVac = {
+			vac: l => l,
+			air: l => (l >= AIR_MIN_NM ? l / nAir(l) : NaN),
+			thz: l => C_THZ_NM / l,
+			mev: l => HC_MEV_NM / l,
+			wn:  l => 1e7 / l,
+		};
+
+		const rows = {};
+		document.querySelectorAll(".row").forEach(row => {
+			rows[row.dataset.key] = { row, input: row.querySelector("input"), copy: row.querySelector(".copy") };
+		});
+		const statusEl = document.getElementById("status");
+
+		function parse(text) {
+			const t = text.trim().replace(/\s+/g, "").replace(",", ".");
+			if (t === "") return null;
+			if (!/^[+]?(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?$/.test(t)) return NaN;
+			return Number(t);
+		}
+
+		function fmt(x) {
+			if (!Number.isFinite(x)) return "";
+			return x.toPrecision(9);
+		}
+
+		function setSource(key) {
+			for (const k in rows) {
+				rows[k].row.classList.toggle("source", k === key);
+				rows[k].row.classList.remove("bad");
+			}
+		}
+
+		function update(sourceKey) {
+			const { input, row } = rows[sourceKey];
+			const v = parse(input.value);
+			setSource(sourceKey);
+
+			if (v === null) {
+				for (const k in rows) if (k !== sourceKey) rows[k].input.value = "";
+				statusEl.textContent = "";
+				return;
+			}
+			if (!Number.isFinite(v) || v <= 0) {
+				row.classList.add("bad");
+				for (const k in rows) if (k !== sourceKey) rows[k].input.value = "";
+				statusEl.innerHTML = '<span class="err">Enter a positive number.</span>';
+				return;
+			}
+			if (sourceKey === "air" && v < AIR_MIN_NM) {
+				row.classList.add("bad");
+				for (const k in rows) if (k !== sourceKey) rows[k].input.value = "";
+				statusEl.innerHTML = `<span class="err">Air wavelengths below ${AIR_MIN_NM} nm are not calculated (vacuum UV).</span>`;
+				return;
+			}
+
+			const lvac = toVac[sourceKey](v);
+			for (const k in rows) {
+				if (k !== sourceKey) rows[k].input.value = fmt(fromVac[k](lvac));
+			}
+			describe(lvac);
+		}
+
+		function describe(lvac) {
+			if (lvac < AIR_MIN_NM) {
+				statusEl.innerHTML = `<span class="warn">λ<sub>vac</sub> &lt; ${AIR_MIN_NM} nm: no air wavelength (vacuum UV).</span>`;
+				return;
+			}
+			const n = nAir(lvac);
+			const dl = lvac - lvac / n;
+			let s = `n<sub>air</sub> = ${n.toFixed(9)} &nbsp;·&nbsp; λ<sub>vac</sub> − λ<sub>air</sub> = ${dl.toPrecision(4)} nm`;
+			if (lvac < CIDDOR_RANGE[0] || lvac > CIDDOR_RANGE[1]) {
+				s += ` &nbsp;·&nbsp; <span class="warn">outside the formula's fitted range (${CIDDOR_RANGE[0]}–${CIDDOR_RANGE[1]} nm), so λ<sub>air</sub> is extrapolated</span>`;
+			}
+			statusEl.innerHTML = s;
+		}
+
+		for (const k in rows) {
+			const { input, copy } = rows[k];
+			input.addEventListener("input", () => update(k));
+			copy.addEventListener("click", async () => {
+				if (!input.value) return;
+				try {
+					await navigator.clipboard.writeText(input.value);
+				} catch {
+					input.select();
+					document.execCommand("copy");
+				}
+				copy.classList.add("done");
+				copy.textContent = "✓";
+				setTimeout(() => { copy.classList.remove("done"); copy.textContent = "⧉"; }, 900);
+			});
+		}
+
+		// Start from the T-centre zero-phonon line.
+		rows.vac.input.value = "1326";
+		update("vac");
+	</script>
+</body>
+</html>
